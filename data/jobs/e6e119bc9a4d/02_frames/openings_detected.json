@@ -1,0 +1,41 @@
+{
+  "openings": [
+    {
+      "type": "door",
+      "wall_id": "wall_1",
+      "position": 0.478,
+      "width": 0.14
+    },
+    {
+      "type": "window",
+      "wall_id": "wall_1",
+      "position": 0.433,
+      "width": 0.18
+    },
+    {
+      "type": "door",
+      "wall_id": "wall_2",
+      "position": 0.464,
+      "width": 0.14
+    },
+    {
+      "type": "window",
+      "wall_id": "wall_2",
+      "position": 0.608,
+      "width": 0.18
+    },
+    {
+      "type": "door",
+      "wall_id": "wall_3",
+      "position": 0.657,
+      "width": 0.14
+    },
+    {
+      "type": "window",
+      "wall_id": "wall_4",
+      "position": 0.767,
+      "width": 0.18
+    }
+  ],
+  "count": 6
+}

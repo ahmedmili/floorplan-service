@@ -1,0 +1,11 @@
+CMD: C:\Users\Amiradou\Desktop\devTools\colmap-cuda\COLMAP.bat patch_match_stereo --workspace_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\e6e119bc9a4d\03_colmap\dense
+RETURN_CODE: 1
+
+STDOUT:
+
+
+STDERR:
+I20260311 04:30:03.863176 18912 patch_match.cc:205] Reading workspace...
+I20260311 04:30:03.867487 18912 patch_match.cc:235] Reading configuration...
+I20260311 04:30:03.868832 18912 patch_match.cc:366] Configuration has 11 problems...
+E20260311 04:30:03.871422 18912 cudacc.cc:59] CUDA error at ..\src\colmap\util\cuda.cc:57 - CUDA driver version is insufficient for CUDA runtime version

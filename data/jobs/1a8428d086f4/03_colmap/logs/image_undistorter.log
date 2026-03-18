@@ -1,0 +1,31 @@
+CMD: C:\Users\Amiradou\Desktop\devTools\colmap-cuda\COLMAP.bat image_undistorter --image_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\1a8428d086f4\02_frames --input_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\1a8428d086f4\03_colmap\sparse\0 --output_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\1a8428d086f4\03_colmap\dense --output_type COLMAP
+RETURN_CODE: 0
+
+STDOUT:
+
+
+STDERR:
+I20260311 04:17:52.575463  9344 misc.cc:44] 
+==============================================================================
+Reading reconstruction
+==============================================================================
+I20260311 04:17:52.578989  9344 image.cc:361] => Reconstruction with 11 images and 397 points
+I20260311 04:17:52.579017  9344 misc.cc:44] 
+==============================================================================
+Image undistortion
+==============================================================================
+I20260311 04:17:52.582428  9344 undistortion.cc:197] Undistorting image [1/11]
+I20260311 04:17:52.765636  9344 undistortion.cc:197] Undistorting image [2/11]
+I20260311 04:17:52.765681  9344 undistortion.cc:197] Undistorting image [3/11]
+I20260311 04:17:52.765698  9344 undistortion.cc:197] Undistorting image [4/11]
+I20260311 04:17:52.765712  9344 undistortion.cc:197] Undistorting image [5/11]
+I20260311 04:17:52.765727  9344 undistortion.cc:197] Undistorting image [6/11]
+I20260311 04:17:52.765740  9344 undistortion.cc:197] Undistorting image [7/11]
+I20260311 04:17:52.765752  9344 undistortion.cc:197] Undistorting image [8/11]
+I20260311 04:17:52.765764  9344 undistortion.cc:197] Undistorting image [9/11]
+I20260311 04:17:52.813305  9344 undistortion.cc:197] Undistorting image [10/11]
+I20260311 04:17:52.826222  9344 undistortion.cc:197] Undistorting image [11/11]
+I20260311 04:17:52.828074  9344 undistortion.cc:207] Writing reconstruction...
+I20260311 04:17:52.843214  9344 undistortion.cc:212] Writing configuration...
+I20260311 04:17:52.846366  9344 undistortion.cc:216] Writing scripts...
+I20260311 04:17:52.850292  9344 timer.cc:91] Elapsed time: 0.005 [minutes]

@@ -1,0 +1,465 @@
+CMD: C:\Users\Amiradou\Desktop\devTools\colmap-cuda\COLMAP.bat mapper --database_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\ba8c9c25ed33\03_colmap\database.db --image_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\ba8c9c25ed33\02_frames --output_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\ba8c9c25ed33\03_colmap\sparse
+RETURN_CODE: 0
+
+STDOUT:
+
+
+STDERR:
+I20260311 04:19:27.008388 12396 incremental_pipeline.cc:254] Loading database
+I20260311 04:19:27.020674 12396 database_cache.cc:66] Loading rigs...
+I20260311 04:19:27.020815 12396 database_cache.cc:76]  1 in 0.000s
+I20260311 04:19:27.020851 12396 database_cache.cc:84] Loading cameras...
+I20260311 04:19:27.020902 12396 database_cache.cc:102]  1 in 0.000s
+I20260311 04:19:27.020923 12396 database_cache.cc:110] Loading frames...
+I20260311 04:19:27.021231 12396 database_cache.cc:127]  50 in 0.000s
+I20260311 04:19:27.021255 12396 database_cache.cc:135] Loading matches...
+I20260311 04:19:27.022130 12396 database_cache.cc:140]  136 in 0.001s
+I20260311 04:19:27.022157 12396 database_cache.cc:156] Loading images...
+I20260311 04:19:27.027086 12396 database_cache.cc:241]  50 in 0.005s (connected 50)
+I20260311 04:19:27.027139 12396 database_cache.cc:252] Building correspondence graph...
+I20260311 04:19:27.032654 12396 database_cache.cc:279]  in 0.006s (ignored 0)
+I20260311 04:19:27.032766 12396 timer.cc:91] Elapsed time: 0.000 [minutes]
+I20260311 04:19:27.037050 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:27.124165 12396 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:19:27.124211 12396 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:19:27.124840 12396 incremental_pipeline.cc:235] => Relaxing the initialization constraints.
+I20260311 04:19:27.126479 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:27.215789 12396 incremental_pipeline.cc:324] Registering initial image pair #6 and #29
+I20260311 04:19:27.216596 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:27.274728 12396 incremental_pipeline.cc:428] Registering image #48 (num_reg_frames=2)
+I20260311 04:19:27.274761 12396 incremental_pipeline.cc:431] => Image sees 54 / 387 points
+I20260311 04:19:27.283694 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.291618 12396 incremental_pipeline.cc:428] Registering image #49 (num_reg_frames=3)
+I20260311 04:19:27.291648 12396 incremental_pipeline.cc:431] => Image sees 75 / 361 points
+I20260311 04:19:27.317717 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.328904 12396 incremental_pipeline.cc:428] Registering image #50 (num_reg_frames=4)
+I20260311 04:19:27.328935 12396 incremental_pipeline.cc:431] => Image sees 75 / 267 points
+I20260311 04:19:27.355095 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.372491 12396 incremental_pipeline.cc:428] Registering image #47 (num_reg_frames=5)
+I20260311 04:19:27.372526 12396 incremental_pipeline.cc:431] => Image sees 96 / 305 points
+I20260311 04:19:27.426367 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.448509 12396 incremental_pipeline.cc:428] Registering image #24 (num_reg_frames=6)
+I20260311 04:19:27.448549 12396 incremental_pipeline.cc:431] => Image sees 114 / 302 points
+I20260311 04:19:27.476768 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.519595 12396 incremental_pipeline.cc:428] Registering image #5 (num_reg_frames=7)
+I20260311 04:19:27.519625 12396 incremental_pipeline.cc:431] => Image sees 85 / 328 points
+I20260311 04:19:27.559745 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.651358 12396 incremental_pipeline.cc:428] Registering image #46 (num_reg_frames=8)
+I20260311 04:19:27.651389 12396 incremental_pipeline.cc:431] => Image sees 56 / 182 points
+I20260311 04:19:27.669562 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.726181 12396 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=9)
+I20260311 04:19:27.726212 12396 incremental_pipeline.cc:431] => Image sees 46 / 417 points
+W20260311 04:19:27.757074 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.758571 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.758858 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.780700 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.783231 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.784931 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.786461 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.786749 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.788237 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:27.789702 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+I20260311 04:19:27.790519 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:27.921499 12396 incremental_pipeline.cc:428] Registering image #1 (num_reg_frames=10)
+I20260311 04:19:27.921539 12396 incremental_pipeline.cc:431] => Image sees 49 / 263 points
+I20260311 04:19:27.941418 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:28.018200 12396 incremental_pipeline.cc:428] Registering image #30 (num_reg_frames=11)
+I20260311 04:19:28.018242 12396 incremental_pipeline.cc:431] => Image sees 37 / 112 points
+I20260311 04:19:28.019044 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:28.019073 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:28.041316 12396 incremental_pipeline.cc:428] Registering image #30 (num_reg_frames=11)
+I20260311 04:19:28.041357 12396 incremental_pipeline.cc:431] => Image sees 37 / 112 points
+I20260311 04:19:28.042750 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:28.042786 12396 incremental_pipeline.cc:584] Keeping successful reconstruction
+I20260311 04:19:28.156117 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:28.195247 12396 incremental_pipeline.cc:324] Registering initial image pair #23 and #44
+I20260311 04:19:28.195954 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:28.275050 12396 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:19:28.275097 12396 incremental_pipeline.cc:431] => Image sees 35 / 417 points
+I20260311 04:19:28.313244 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:28.334803 12396 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=3)
+I20260311 04:19:28.334834 12396 incremental_pipeline.cc:431] => Image sees 55 / 450 points
+I20260311 04:19:28.360487 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:28.386281 12396 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=4)
+I20260311 04:19:28.386314 12396 incremental_pipeline.cc:431] => Image sees 55 / 440 points
+I20260311 04:19:28.443590 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:28.476308 12396 incremental_pipeline.cc:428] Registering image #22 (num_reg_frames=5)
+I20260311 04:19:28.476339 12396 incremental_pipeline.cc:431] => Image sees 54 / 252 points
+I20260311 04:19:28.534619 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:29.115473 12396 incremental_pipeline.cc:428] Registering image #21 (num_reg_frames=6)
+I20260311 04:19:29.115504 12396 incremental_pipeline.cc:431] => Image sees 40 / 166 points
+I20260311 04:19:29.131347 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:29.541243 12396 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=7)
+I20260311 04:19:29.541282 12396 incremental_pipeline.cc:431] => Image sees 35 / 154 points
+I20260311 04:19:29.563840 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:29.739897 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:29.741903 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:29.749606 12396 incremental_pipeline.cc:324] Registering initial image pair #22 and #44
+I20260311 04:19:29.750034 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:29.771716 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:29.773247 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:29.790931 12396 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:19:29.790961 12396 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:19:29.791410 12396 incremental_pipeline.cc:244] => Relaxing the initialization constraints.
+I20260311 04:19:29.792557 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:29.815233 12396 incremental_pipeline.cc:324] Registering initial image pair #23 and #22
+I20260311 04:19:29.815859 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:29.846625 12396 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:19:29.846653 12396 incremental_pipeline.cc:431] => Image sees 63 / 417 points
+I20260311 04:19:29.888440 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:29.896885 12396 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=3)
+I20260311 04:19:29.896910 12396 incremental_pipeline.cc:431] => Image sees 61 / 450 points
+I20260311 04:19:29.910856 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:29.920785 12396 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=4)
+I20260311 04:19:29.920813 12396 incremental_pipeline.cc:431] => Image sees 85 / 440 points
+I20260311 04:19:29.939659 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:29.972982 12396 incremental_pipeline.cc:428] Registering image #21 (num_reg_frames=5)
+I20260311 04:19:29.973010 12396 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:19:29.987344 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.007426 12396 incremental_pipeline.cc:428] Registering image #44 (num_reg_frames=6)
+I20260311 04:19:30.007455 12396 incremental_pipeline.cc:431] => Image sees 30 / 176 points
+I20260311 04:19:30.008075 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.008088 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.011045 12396 incremental_pipeline.cc:428] Registering image #44 (num_reg_frames=6)
+I20260311 04:19:30.011067 12396 incremental_pipeline.cc:431] => Image sees 30 / 176 points
+I20260311 04:19:30.011743 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.011756 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:30.013718 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.027227 12396 incremental_pipeline.cc:324] Registering initial image pair #22 and #44
+I20260311 04:19:30.027663 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.054551 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:30.056116 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.063339 12396 incremental_pipeline.cc:324] Registering initial image pair #35 and #33
+I20260311 04:19:30.063627 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.073803 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:30.075463 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.079245 12396 incremental_pipeline.cc:324] Registering initial image pair #35 and #34
+I20260311 04:19:30.079441 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.084720 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:30.086477 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.093533 12396 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:19:30.093555 12396 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:19:30.093981 12396 incremental_pipeline.cc:235] => Relaxing the initialization constraints.
+I20260311 04:19:30.095150 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.129423 12396 incremental_pipeline.cc:324] Registering initial image pair #7 and #44
+I20260311 04:19:30.129829 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.147468 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:30.149566 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.153113 12396 incremental_pipeline.cc:324] Registering initial image pair #7 and #21
+I20260311 04:19:30.153546 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.159514 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:30.161054 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.164597 12396 incremental_pipeline.cc:324] Registering initial image pair #23 and #22
+I20260311 04:19:30.165263 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.203969 12396 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:19:30.204010 12396 incremental_pipeline.cc:431] => Image sees 63 / 417 points
+I20260311 04:19:30.255190 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.263064 12396 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=3)
+I20260311 04:19:30.263087 12396 incremental_pipeline.cc:431] => Image sees 60 / 450 points
+I20260311 04:19:30.278791 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.289966 12396 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=4)
+I20260311 04:19:30.289995 12396 incremental_pipeline.cc:431] => Image sees 84 / 440 points
+I20260311 04:19:30.310116 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.344574 12396 incremental_pipeline.cc:428] Registering image #21 (num_reg_frames=5)
+I20260311 04:19:30.344604 12396 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:19:30.357371 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.376960 12396 incremental_pipeline.cc:428] Registering image #44 (num_reg_frames=6)
+I20260311 04:19:30.376989 12396 incremental_pipeline.cc:431] => Image sees 30 / 176 points
+I20260311 04:19:30.377479 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.377493 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.380327 12396 incremental_pipeline.cc:428] Registering image #44 (num_reg_frames=6)
+I20260311 04:19:30.380345 12396 incremental_pipeline.cc:431] => Image sees 30 / 176 points
+I20260311 04:19:30.380952 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.380966 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:30.383004 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.389741 12396 incremental_pipeline.cc:324] Registering initial image pair #23 and #44
+I20260311 04:19:30.390119 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.409623 12396 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:19:30.409652 12396 incremental_pipeline.cc:431] => Image sees 36 / 417 points
+I20260311 04:19:30.442270 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.505900 12396 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=3)
+I20260311 04:19:30.505929 12396 incremental_pipeline.cc:431] => Image sees 95 / 450 points
+I20260311 04:19:30.505998 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.506006 12396 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:19:30.506024 12396 incremental_pipeline.cc:431] => Image sees 94 / 440 points
+I20260311 04:19:30.506077 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.506084 12396 incremental_pipeline.cc:428] Registering image #22 (num_reg_frames=3)
+I20260311 04:19:30.506101 12396 incremental_pipeline.cc:431] => Image sees 72 / 252 points
+I20260311 04:19:30.506131 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.506147 12396 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=3)
+I20260311 04:19:30.506163 12396 incremental_pipeline.cc:431] => Image sees 44 / 154 points
+I20260311 04:19:30.506207 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.506224 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.740042 12396 incremental_pipeline.cc:428] Registering image #22 (num_reg_frames=3)
+I20260311 04:19:30.740073 12396 incremental_pipeline.cc:431] => Image sees 35 / 252 points
+I20260311 04:19:30.740119 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.740127 12396 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:19:30.740143 12396 incremental_pipeline.cc:431] => Image sees 34 / 440 points
+I20260311 04:19:30.740206 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.740213 12396 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=3)
+I20260311 04:19:30.740230 12396 incremental_pipeline.cc:431] => Image sees 30 / 450 points
+I20260311 04:19:30.740280 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:30.740288 12396 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:19:30.742138 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:30.745564 12396 incremental_pipeline.cc:324] Registering initial image pair #22 and #21
+I20260311 04:19:30.745963 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:30.770905 12396 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=2)
+I20260311 04:19:30.770934 12396 incremental_pipeline.cc:431] => Image sees 34 / 440 points
+I20260311 04:19:30.792876 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.811165 12396 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=3)
+I20260311 04:19:30.811192 12396 incremental_pipeline.cc:431] => Image sees 85 / 450 points
+I20260311 04:19:30.852498 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:30.877513 12396 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=4)
+I20260311 04:19:30.877541 12396 incremental_pipeline.cc:431] => Image sees 69 / 417 points
+I20260311 04:19:30.988150 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:31.162858 12396 incremental_pipeline.cc:428] Registering image #23 (num_reg_frames=5)
+I20260311 04:19:31.162886 12396 incremental_pipeline.cc:431] => Image sees 134 / 277 points
+I20260311 04:19:31.262765 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:31.303547 12396 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=6)
+I20260311 04:19:31.303575 12396 incremental_pipeline.cc:431] => Image sees 67 / 154 points
+I20260311 04:19:31.339776 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:31.568496 12396 incremental_pipeline.cc:428] Registering image #44 (num_reg_frames=7)
+I20260311 04:19:31.568524 12396 incremental_pipeline.cc:431] => Image sees 71 / 176 points
+I20260311 04:19:31.623582 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:32.190624 12396 incremental_pipeline.cc:428] Registering image #28 (num_reg_frames=8)
+I20260311 04:19:32.190656 12396 incremental_pipeline.cc:431] => Image sees 32 / 77 points
+I20260311 04:19:32.239255 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:32.422821 12396 incremental_pipeline.cc:428] Registering image #5 (num_reg_frames=9)
+I20260311 04:19:32.422849 12396 incremental_pipeline.cc:431] => Image sees 35 / 328 points
+I20260311 04:19:32.451186 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:32.659691 12396 incremental_pipeline.cc:428] Registering image #46 (num_reg_frames=10)
+I20260311 04:19:32.659720 12396 incremental_pipeline.cc:431] => Image sees 35 / 182 points
+I20260311 04:19:32.660600 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:32.660614 12396 incremental_pipeline.cc:428] Registering image #24 (num_reg_frames=10)
+I20260311 04:19:32.660622 12396 incremental_pipeline.cc:431] => Image sees 32 / 302 points
+I20260311 04:19:32.685227 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:32.793298 12396 incremental_pipeline.cc:428] Registering image #47 (num_reg_frames=11)
+I20260311 04:19:32.793329 12396 incremental_pipeline.cc:431] => Image sees 51 / 305 points
+I20260311 04:19:32.813583 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:32.988819 12396 incremental_pipeline.cc:428] Registering image #48 (num_reg_frames=12)
+I20260311 04:19:32.988848 12396 incremental_pipeline.cc:431] => Image sees 72 / 387 points
+I20260311 04:19:33.017402 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:33.404113 12396 incremental_pipeline.cc:428] Registering image #49 (num_reg_frames=13)
+I20260311 04:19:33.404146 12396 incremental_pipeline.cc:431] => Image sees 95 / 361 points
+I20260311 04:19:33.432369 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:33.517248 12396 incremental_pipeline.cc:428] Registering image #29 (num_reg_frames=14)
+I20260311 04:19:33.517277 12396 incremental_pipeline.cc:431] => Image sees 116 / 244 points
+I20260311 04:19:33.545326 12396 incremental_pipeline.cc:428] Registering image #50 (num_reg_frames=15)
+I20260311 04:19:33.545354 12396 incremental_pipeline.cc:431] => Image sees 98 / 267 points
+I20260311 04:19:33.577481 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:19:33.905330 12396 incremental_pipeline.cc:428] Registering image #6 (num_reg_frames=16)
+I20260311 04:19:33.905358 12396 incremental_pipeline.cc:431] => Image sees 117 / 410 points
+I20260311 04:19:33.948544 12396 incremental_pipeline.cc:428] Registering image #1 (num_reg_frames=17)
+I20260311 04:19:33.948575 12396 incremental_pipeline.cc:431] => Image sees 50 / 263 points
+I20260311 04:19:33.965445 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+W20260311 04:19:34.609877 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:34.985787 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:34.993519 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.002819 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.004921 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.019204 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.021114 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.028897 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.030964 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.044731 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.059902 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.061767 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.070022 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.071914 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.079540 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.087877 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.095308 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.103617 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.105551 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.124924 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.126856 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.141100 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.142981 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.230978 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.233075 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.240784 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.248831 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.256629 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.264124 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.271703 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.273583 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.292715 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.300497 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.308224 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.310126 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.329371 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.331405 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.344903 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.353773 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.355739 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.363414 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.371236 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+I20260311 04:19:35.381317 12396 incremental_pipeline.cc:428] Registering image #30 (num_reg_frames=18)
+I20260311 04:19:35.381361 12396 incremental_pipeline.cc:431] => Image sees 37 / 112 points
+I20260311 04:19:35.382450 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:35.382467 12396 incremental_pipeline.cc:428] Registering image #46 (num_reg_frames=18)
+I20260311 04:19:35.382487 12396 incremental_pipeline.cc:431] => Image sees 81 / 182 points
+I20260311 04:19:35.405905 12396 incremental_pipeline.cc:428] Registering image #30 (num_reg_frames=19)
+I20260311 04:19:35.405933 12396 incremental_pipeline.cc:431] => Image sees 37 / 112 points
+I20260311 04:19:35.406516 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:35.406529 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+W20260311 04:19:35.688518 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.696211 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.698639 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.775767 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.783632 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.785629 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.972093 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.974119 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:35.982144 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+I20260311 04:19:35.990333 12396 incremental_pipeline.cc:428] Registering image #30 (num_reg_frames=19)
+I20260311 04:19:35.990356 12396 incremental_pipeline.cc:431] => Image sees 37 / 112 points
+I20260311 04:19:35.991449 12396 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:19:35.991465 12396 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+W20260311 04:19:36.074637 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.082784 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.084852 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.093080 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.101349 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.109587 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.111633 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.125786 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.133927 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.135935 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.143973 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.152704 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.160720 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.162700 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.170900 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.178641 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.180762 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.198207 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.209320 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.211299 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.225464 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+W20260311 04:19:36.227460 12396 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: Eigen failure. Unable to perform dense Cholesky factorization.
+I20260311 04:19:36.242418 12396 incremental_pipeline.cc:584] Keeping successful reconstruction
+I20260311 04:19:36.256508 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.260488 12396 incremental_pipeline.cc:324] Registering initial image pair #35 and #33
+I20260311 04:19:36.260804 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.270668 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.272007 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.275421 12396 incremental_pipeline.cc:324] Registering initial image pair #35 and #34
+I20260311 04:19:36.275614 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.280414 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.282033 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.300900 12396 incremental_pipeline.cc:324] Registering initial image pair #36 and #34
+I20260311 04:19:36.301125 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.306860 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.308161 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.314336 12396 incremental_pipeline.cc:324] Registering initial image pair #33 and #12
+I20260311 04:19:36.314633 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.320909 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.322261 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.331645 12396 incremental_pipeline.cc:324] Registering initial image pair #12 and #9
+I20260311 04:19:36.331801 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.332230 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.333926 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.340325 12396 incremental_pipeline.cc:324] Registering initial image pair #2 and #3
+I20260311 04:19:36.340415 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.340607 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.341912 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.351247 12396 incremental_pipeline.cc:324] Registering initial image pair #10 and #12
+I20260311 04:19:36.351396 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.351653 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.353042 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.356474 12396 incremental_pipeline.cc:324] Registering initial image pair #11 and #35
+I20260311 04:19:36.356641 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.360230 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.361513 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.364529 12396 incremental_pipeline.cc:324] Registering initial image pair #43 and #42
+I20260311 04:19:36.364749 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.367826 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.369278 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.378567 12396 incremental_pipeline.cc:324] Registering initial image pair #16 and #17
+I20260311 04:19:36.378661 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.378823 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.380362 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.383550 12396 incremental_pipeline.cc:324] Registering initial image pair #17 and #18
+I20260311 04:19:36.383646 12396 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:19:36.383687 12396 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:19:36.383697 12396 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:19:36.383718 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.384988 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.388156 12396 incremental_pipeline.cc:324] Registering initial image pair #40 and #39
+I20260311 04:19:36.388261 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.388463 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.389736 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.390017 12396 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:19:36.390027 12396 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:19:36.390304 12396 incremental_pipeline.cc:244] => Relaxing the initialization constraints.
+I20260311 04:19:36.391224 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.394948 12396 incremental_pipeline.cc:324] Registering initial image pair #35 and #33
+I20260311 04:19:36.395225 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.406119 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.407506 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.411137 12396 incremental_pipeline.cc:324] Registering initial image pair #35 and #34
+I20260311 04:19:36.411330 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.416197 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.417549 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.420784 12396 incremental_pipeline.cc:324] Registering initial image pair #30 and #31
+I20260311 04:19:36.420886 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.421112 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.422341 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.425635 12396 incremental_pipeline.cc:324] Registering initial image pair #14 and #13
+I20260311 04:19:36.425822 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.432907 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.434330 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.450263 12396 incremental_pipeline.cc:324] Registering initial image pair #36 and #13
+I20260311 04:19:36.450495 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.454410 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.455719 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.458992 12396 incremental_pipeline.cc:324] Registering initial image pair #33 and #12
+I20260311 04:19:36.459227 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.464028 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.465538 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.468778 12396 incremental_pipeline.cc:324] Registering initial image pair #37 and #38
+I20260311 04:19:36.468920 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.469124 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.470414 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.473442 12396 incremental_pipeline.cc:324] Registering initial image pair #12 and #9
+I20260311 04:19:36.473571 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.473945 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.475251 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.478341 12396 incremental_pipeline.cc:324] Registering initial image pair #15 and #19
+I20260311 04:19:36.478470 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.479503 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.481087 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.484487 12396 incremental_pipeline.cc:324] Registering initial image pair #2 and #3
+I20260311 04:19:36.484608 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.484820 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.486164 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.492262 12396 incremental_pipeline.cc:324] Registering initial image pair #10 and #35
+I20260311 04:19:36.492439 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.496251 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.497483 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.500880 12396 incremental_pipeline.cc:324] Registering initial image pair #10 and #12
+I20260311 04:19:36.501032 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.501309 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.502670 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.511650 12396 incremental_pipeline.cc:324] Registering initial image pair #43 and #42
+I20260311 04:19:36.511784 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.515159 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.516617 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.519741 12396 incremental_pipeline.cc:324] Registering initial image pair #19 and #16
+I20260311 04:19:36.519831 12396 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:19:36.519862 12396 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:19:36.519872 12396 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:19:36.519894 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.521174 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.524565 12396 incremental_pipeline.cc:324] Registering initial image pair #38 and #39
+I20260311 04:19:36.524689 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.524961 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.526181 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.529104 12396 incremental_pipeline.cc:324] Registering initial image pair #16 and #17
+I20260311 04:19:36.529187 12396 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:19:36.529330 12396 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:19:36.530545 12396 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:19:36.537096 12396 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:19:36.537124 12396 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:19:36.537530 12396 timer.cc:91] Elapsed time: 0.159 [minutes]

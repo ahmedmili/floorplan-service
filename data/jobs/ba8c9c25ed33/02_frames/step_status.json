@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "message": "Frames extracted with ffmpeg.",
+  "frames_count": 50,
+  "first_frame": "C:\\Users\\Amiradou\\Desktop\\webify\\bluprtins-generator\\ai-services\\floorplan-service\\data\\jobs\\ba8c9c25ed33\\02_frames\\frame_0001.jpg",
+  "last_frame": "C:\\Users\\Amiradou\\Desktop\\webify\\bluprtins-generator\\ai-services\\floorplan-service\\data\\jobs\\ba8c9c25ed33\\02_frames\\frame_0050.jpg",
+  "command": [
+    "ffmpeg",
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "C:\\Users\\Amiradou\\Desktop\\webify\\bluprtins-generator\\ai-services\\floorplan-service\\data\\jobs\\ba8c9c25ed33\\01_input\\video_input.mp4",
+    "-vf",
+    "fps=3",
+    "C:\\Users\\Amiradou\\Desktop\\webify\\bluprtins-generator\\ai-services\\floorplan-service\\data\\jobs\\ba8c9c25ed33\\02_frames\\frame_%04d.jpg"
+  ],
+  "target_dir": "C:\\Users\\Amiradou\\Desktop\\webify\\bluprtins-generator\\ai-services\\floorplan-service\\data\\jobs\\ba8c9c25ed33\\02_frames"
+}

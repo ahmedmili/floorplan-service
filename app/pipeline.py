@@ -1,0 +1,502 @@
+import json
+import shutil
+import subprocess
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw
+
+from .colmap_runner import run_colmap_pipeline
+from .frame_analyzer import analyze_frames_for_openings
+from .open3d_floorplan import extract_floorplan_from_pointcloud
+from .svg_export import write_floorplan_svg
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data" / "jobs"
+JOBS: dict[str, dict[str, Any]] = {}
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _default_layout() -> dict[str, Any]:
+    return {
+        "rooms": [
+            {
+                "id": "room_1",
+                "polygon": [[0.2, 0.2], [0.8, 0.2], [0.8, 0.63], [0.2, 0.63]],
+            }
+        ],
+        "walls": [],
+        "openings": [],
+    }
+
+
+def _write_preview_png(output_path: Path, layout: dict[str, Any]) -> None:
+    import math as _math
+
+    size = 512
+    margin = 44
+    BG      = (221, 230, 242)   # #dde6f2 — fond bleu-gris clair
+    ROOM    = (255, 255, 255)   # #ffffff — intérieur pièce blanc
+    WALL_C  = (61,  75,  94)    # #3d4b5e — gris-bleu foncé
+    WALL_W  = 10
+    DETAIL  = (61, 75, 94)      # même couleur pour portes/fenêtres
+
+    img = Image.new("RGB", (size, size), BG)
+    draw = ImageDraw.Draw(img)
+    room = (layout.get("rooms") or [{}])[0]
+    polygon = room.get("polygon") or []
+    walls: list[dict] = layout.get("walls") or []
+    openings: list[dict] = layout.get("openings") or []
+
+    def _to_px(p):
+        x = max(0.0, min(1.0, float(p[0])))
+        y = max(0.0, min(1.0, float(p[1])))
+        return (margin + x * (size - 2 * margin), margin + (1.0 - y) * (size - 2 * margin))
+
+    def _interp_px(a, b, t):
+        return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+
+    # Room fill
+    if len(polygon) >= 3:
+        pts = [_to_px(p) for p in polygon]
+        draw.polygon(pts, fill=ROOM)
+
+    # Polygon centroid for door direction
+    if len(polygon) >= 3:
+        pts_c = [_to_px(p) for p in polygon]
+        poly_cx = sum(p[0] for p in pts_c) / len(pts_c)
+        poly_cy = sum(p[1] for p in pts_c) / len(pts_c)
+    else:
+        poly_cx, poly_cy = size / 2, size / 2
+
+    openings_by_wall: dict[str, list[dict]] = {}
+    for op in openings:
+        openings_by_wall.setdefault(op["wall_id"], []).append(op)
+
+    def _gaps(wall_ops):
+        raw = []
+        for op in wall_ops:
+            t, w = op["position"], op["width"]
+            t0, t1 = max(0.05, t - w / 2), min(0.95, t + w / 2)
+            if t1 > t0:
+                raw.append((t0, t1))
+        raw.sort()
+        merged: list[list] = []
+        for t0, t1 in raw:
+            if merged and t0 <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], t1)
+            else:
+                merged.append([t0, t1])
+        return [(a, b) for a, b in merged]
+
+    dimensions: dict = layout.get("dimensions") or {}
+    wall_lengths_m: dict = dimensions.get("wall_lengths_m") or {}
+    width_m  = dimensions.get("width_m")
+    height_m = dimensions.get("height_m")
+
+    if walls:
+        for wall in walls:
+            p1 = _to_px(wall["from"])
+            p2 = _to_px(wall["to"])
+            wops = openings_by_wall.get(wall["id"], [])
+            gaps = _gaps(wops)
+
+            # Wall segments with gaps
+            prev = 0.0
+            for t0, t1 in gaps:
+                if t0 > prev + 0.001:
+                    draw.line([_interp_px(p1, p2, prev), _interp_px(p1, p2, t0)],
+                               fill=WALL_C, width=WALL_W)
+                prev = t1
+            if prev < 0.999:
+                draw.line([_interp_px(p1, p2, prev), p2], fill=WALL_C, width=WALL_W)
+
+            # Door / window symbols
+            for gap in gaps:
+                t0, t1 = gap
+                t_mid = (t0 + t1) / 2
+                matching = min(wops, key=lambda o: abs(o["position"] - t_mid), default=None)
+                if matching is None:
+                    continue
+
+                g0 = _interp_px(p1, p2, t0)
+                g1 = _interp_px(p1, p2, t1)
+                dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+                length = _math.hypot(dx, dy)
+                if length < 1e-6:
+                    continue
+
+                if matching["type"] == "door":
+                    r = _math.hypot(g1[0] - g0[0], g1[1] - g0[1])
+                    nx, ny = -dy / length, dx / length
+                    mid = _interp_px(p1, p2, t_mid)
+                    if (poly_cx - mid[0]) * nx + (poly_cy - mid[1]) * ny < 0:
+                        nx, ny = -nx, -ny
+                    arc_end = (g0[0] + nx * r, g0[1] + ny * r)
+                    draw.line([g0, arc_end], fill=DETAIL, width=2)
+                    import math as m
+                    angle_start = m.atan2(g1[1] - g0[1], g1[0] - g0[0])
+                    angle_end = m.atan2(arc_end[1] - g0[1], arc_end[0] - g0[0])
+                    arc_pts = [
+                        (g0[0] + r * m.cos(angle_start + (angle_end - angle_start) * i / 12),
+                         g0[1] + r * m.sin(angle_start + (angle_end - angle_start) * i / 12))
+                        for i in range(13)
+                    ]
+                    for i in range(len(arc_pts) - 1):
+                        draw.line([arc_pts[i], arc_pts[i + 1]], fill=DETAIL, width=2)
+
+                elif matching["type"] == "window":
+                    nx, ny = -dy / length, dx / length
+                    for off in (-3.5, 0.0, 3.5):
+                        ox, oy = nx * off, ny * off
+                        draw.line(
+                            [(g0[0] + ox, g0[1] + oy), (g1[0] + ox, g1[1] + oy)],
+                            fill=DETAIL, width=2,
+                        )
+    elif len(polygon) >= 3:
+        pts = [_to_px(p) for p in polygon]
+        draw.line(pts + [pts[0]], fill=WALL_C, width=WALL_W)
+    else:
+        draw.text((170, 250), "no floorplan polygon", fill=(150, 150, 150))
+
+    # Dimension label color (lighter than walls so it doesn't clash)
+    DIM_TEXT = (100, 120, 145)
+
+    # Per-wall dimension labels near each wall midpoint
+    for wall in walls:
+        len_m = wall_lengths_m.get(wall["id"])
+        if len_m is None:
+            continue
+        p1 = _to_px(wall["from"])
+        p2 = _to_px(wall["to"])
+        mx = (p1[0] + p2[0]) / 2
+        my = (p1[1] + p2[1]) / 2
+        dx = p2[0] - p1[0]
+        dy = p2[1] - p1[1]
+        length = _math.hypot(dx, dy)
+        if length > 1e-6:
+            nx, ny = -dy / length, dx / length
+            dot = (poly_cx - mx) * nx + (poly_cy - my) * ny
+            ex, ey = (-nx, -ny) if dot > 0 else (nx, ny)
+            lx = int(mx + ex * 16) - 10
+            ly = int(my + ey * 16) - 5
+            draw.text((lx, ly), f"{len_m:.1f}m", fill=DIM_TEXT)
+
+    # Room centre label
+    if width_m is not None and height_m is not None and len(polygon) >= 3:
+        draw.text((int(poly_cx) - 14, int(poly_cy) - 14), "ROOM", fill=DIM_TEXT)
+        draw.text((int(poly_cx) - 28, int(poly_cy) + 2),
+                  f"~{width_m:.1f}m x {height_m:.1f}m", fill=DIM_TEXT)
+
+    img.save(output_path)
+
+
+def _append_trace(trace_path: Path, step: str, status: str, details: dict[str, Any]) -> None:
+    entry = {
+        "ts": _now_iso(),
+        "step": step,
+        "status": status,
+        "details": details,
+    }
+    with trace_path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+def _save_json(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def _persist_input_video(video_url: str, input_dir: Path) -> dict[str, Any]:
+    """
+    Persist input source for debugging.
+    - If local path exists: copy as input video.
+    - Else: store source as external URL/path reference.
+    """
+    src = Path(video_url)
+    if src.exists() and src.is_file():
+        dst = input_dir / "video_input.mp4"
+        shutil.copy2(src, dst)
+        return {
+            "source_type": "local_file",
+            "source_path": str(src),
+            "saved_path": str(dst),
+            "size_bytes": dst.stat().st_size,
+        }
+    source_txt = input_dir / "source.txt"
+    source_txt.write_text(video_url, encoding="utf-8")
+    return {
+        "source_type": "external_reference",
+        "source_path": video_url,
+        "saved_path": str(source_txt),
+    }
+
+
+def _extract_frames_ffmpeg(video_path: Path, frames_dir: Path, fps: int) -> dict[str, Any]:
+    output_pattern = frames_dir / "frame_%04d.jpg"
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        str(video_path),
+        "-vf",
+        f"fps={fps}",
+        str(output_pattern),
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    except FileNotFoundError:
+        return {
+            "status": "error",
+            "message": "ffmpeg executable not found in PATH.",
+            "command": cmd,
+        }
+
+    frames = sorted(frames_dir.glob("frame_*.jpg"))
+    if proc.returncode != 0:
+        return {
+            "status": "error",
+            "message": "ffmpeg command failed.",
+            "returncode": proc.returncode,
+            "stderr": (proc.stderr or "").strip(),
+            "stdout": (proc.stdout or "").strip(),
+            "command": cmd,
+            "frames_count": len(frames),
+        }
+
+    return {
+        "status": "ok",
+        "message": "Frames extracted with ffmpeg.",
+        "frames_count": len(frames),
+        "first_frame": str(frames[0]) if frames else None,
+        "last_frame": str(frames[-1]) if frames else None,
+        "command": cmd,
+    }
+
+
+def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> str:
+    job_id = uuid.uuid4().hex[:12]
+    job_dir = DATA_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    input_dir = job_dir / "01_input"
+    frames_dir = job_dir / "02_frames"
+    colmap_dir = job_dir / "03_colmap"
+    open3d_dir = job_dir / "04_open3d"
+    output_dir = job_dir / "05_output"
+    for d in (input_dir, frames_dir, colmap_dir, open3d_dir, output_dir):
+        d.mkdir(parents=True, exist_ok=True)
+    trace_path = job_dir / "pipeline_trace.jsonl"
+
+    job = {
+        "jobId": job_id,
+        "status": "processing",
+        "createdAt": _now_iso(),
+        "videoUrl": video_url,
+        "fps": fps,
+        "estimateDimensions": estimate_dimensions,
+    }
+    JOBS[job_id] = job
+
+    _save_json(
+        job_dir / "request.json",
+        {
+            "videoUrl": video_url,
+            "fps": fps,
+            "estimateDimensions": estimate_dimensions,
+        },
+    )
+    _append_trace(trace_path, "job_init", "ok", {"job_dir": str(job_dir)})
+
+    input_info = _persist_input_video(video_url, input_dir)
+    _save_json(input_dir / "input_info.json", input_info)
+    _append_trace(trace_path, "input_persist", "ok", input_info)
+
+    # Frame extraction using ffmpeg (local copied video only)
+    copied_video = input_dir / "video_input.mp4"
+    if copied_video.exists():
+        frame_step = _extract_frames_ffmpeg(copied_video, frames_dir, fps=fps)
+        frame_step["target_dir"] = str(frames_dir)
+    else:
+        frame_step = {
+            "status": "skipped",
+            "message": "No local input video file available for ffmpeg extraction.",
+            "target_dir": str(frames_dir),
+        }
+    _save_json(frames_dir / "step_status.json", frame_step)
+    _append_trace(trace_path, "frame_extraction", frame_step["status"], frame_step)
+
+    # COLMAP SfM/MVS step
+    if frame_step.get("status") == "ok" and frame_step.get("frames_count", 0) >= 2:
+        colmap_step = run_colmap_pipeline(frames_dir=frames_dir, colmap_dir=colmap_dir)
+        colmap_step["target_dir"] = str(colmap_dir)
+    else:
+        colmap_step = {
+            "status": "skipped",
+            "message": "COLMAP skipped because frame extraction failed or produced <2 frames.",
+            "target_dir": str(colmap_dir),
+        }
+    _save_json(colmap_dir / "step_status.json", colmap_step)
+    _append_trace(
+        trace_path,
+        "colmap_reconstruction",
+        colmap_step.get("status", "unknown"),
+        colmap_step,
+    )
+
+    # Open3D extraction step (prefer dense fused.ply, fallback to sparse_points.ply)
+    pointcloud_candidate = None
+    for key in ("fused_ply", "sparse_ply"):
+        candidate = colmap_step.get(key)
+        if candidate and Path(candidate).exists():
+            pointcloud_candidate = candidate
+            break
+
+    if pointcloud_candidate:
+        open3d_step = extract_floorplan_from_pointcloud(
+            pointcloud_path=pointcloud_candidate,
+            output_dir=open3d_dir,
+        )
+        open3d_step["target_dir"] = str(open3d_dir)
+    else:
+        open3d_step = {
+            "status": "skipped",
+            "message": "No usable pointcloud found from COLMAP (fused/sparse).",
+            "target_dir": str(open3d_dir),
+            "input_pointcloud": colmap_step.get("fused_ply") or colmap_step.get("sparse_ply"),
+        }
+    _save_json(open3d_dir / "step_status.json", open3d_step)
+    _append_trace(
+        trace_path,
+        "open3d_extraction",
+        open3d_step.get("status", "unknown"),
+        open3d_step,
+    )
+
+    # Frame analysis : détection portes / fenêtres
+    detected_openings: list[dict[str, Any]] = []
+    if frame_step.get("status") == "ok" and frame_step.get("frames_count", 0) >= 4:
+        detected_openings = analyze_frames_for_openings(
+            frames_dir, num_walls=4
+        )
+    _save_json(
+        frames_dir / "openings_detected.json",
+        {"openings": detected_openings, "count": len(detected_openings)},
+    )
+    _append_trace(
+        trace_path,
+        "frame_analysis",
+        "ok",
+        {"openings_detected": len(detected_openings), "openings": detected_openings},
+    )
+
+    # Prefer Open3D layout whenever available (ok/partial), fallback otherwise
+    layout = open3d_step.get("layout") or _default_layout()
+    # Inject detected openings into layout
+    layout["openings"] = detected_openings
+
+    layout_path = output_dir / "layout.json"
+    svg_path = output_dir / "floorplan.svg"
+    png_path = output_dir / "floorplan.png"
+
+    layout_path.write_text(json.dumps(layout, indent=2), encoding="utf-8")
+    write_floorplan_svg(svg_path, layout)
+    _write_preview_png(png_path, layout)
+    _append_trace(
+        trace_path,
+        "output_export",
+        "ok",
+        {
+            "layout_path": str(layout_path),
+            "svg_path": str(svg_path),
+            "png_path": str(png_path),
+        },
+    )
+
+    job["status"] = "done"
+    job["finishedAt"] = _now_iso()
+    job["result"] = {
+        "plan_png": str(png_path),
+        "plan_svg": str(svg_path),
+        "layout_path": str(layout_path),
+        "layout": layout,
+        "artifacts": {
+            "request": str(job_dir / "request.json"),
+            "trace": str(trace_path),
+            "input_dir": str(input_dir),
+            "frames_dir": str(frames_dir),
+            "colmap_dir": str(colmap_dir),
+            "open3d_dir": str(open3d_dir),
+            "output_dir": str(output_dir),
+        },
+    }
+    _append_trace(trace_path, "job_done", "ok", {"job_id": job_id})
+    return job_id
+
+
+def get_job(job_id: str) -> dict[str, Any] | None:
+    job = JOBS.get(job_id)
+    if job:
+        return job
+
+    # Fallback: recover historical jobs from disk after service restart
+    job_dir = DATA_DIR / job_id
+    if not job_dir.exists():
+        return None
+
+    request_path = job_dir / "request.json"
+    if not request_path.exists():
+        return None
+
+    try:
+        request_payload = json.loads(request_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+    output_dir = job_dir / "05_output"
+    layout_path = output_dir / "layout.json"
+    svg_path = output_dir / "floorplan.svg"
+    png_path = output_dir / "floorplan.png"
+    trace_path = job_dir / "pipeline_trace.jsonl"
+
+    layout = None
+    if layout_path.exists():
+        try:
+            layout = json.loads(layout_path.read_text(encoding="utf-8"))
+        except Exception:
+            layout = None
+
+    recovered = {
+        "jobId": job_id,
+        "status": "done",
+        "createdAt": None,
+        "videoUrl": request_payload.get("videoUrl"),
+        "fps": request_payload.get("fps"),
+        "estimateDimensions": request_payload.get("estimateDimensions"),
+        "result": {
+            "plan_png": str(png_path),
+            "plan_svg": str(svg_path),
+            "layout_path": str(layout_path),
+            "layout": layout or _default_layout(),
+            "artifacts": {
+                "request": str(request_path),
+                "trace": str(trace_path),
+                "input_dir": str(job_dir / "01_input"),
+                "frames_dir": str(job_dir / "02_frames"),
+                "colmap_dir": str(job_dir / "03_colmap"),
+                "open3d_dir": str(job_dir / "04_open3d"),
+                "output_dir": str(output_dir),
+            },
+        },
+    }
+    JOBS[job_id] = recovered
+    return recovered
+

@@ -1,0 +1,23 @@
+CMD: C:\Users\Amiradou\Desktop\devTools\colmap-cuda\COLMAP.bat exhaustive_matcher --database_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\ba8c9c25ed33\03_colmap\database.db --SiftMatching.use_gpu 0
+RETURN_CODE: 0
+
+STDOUT:
+
+
+STDERR:
+I20260311 04:19:13.636852 13972 misc.cc:44] 
+==============================================================================
+Feature matching
+==============================================================================
+I20260311 04:19:13.639049 21340 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639127 15568 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639194 19720 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639261 12116 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639347 20796 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639421 15732 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639510 14452 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639665 21048 sift.cc:1434] Creating SIFT CPU feature matcher
+I20260311 04:19:13.639873 13972 pairing.cc:173] Generating exhaustive image pairs...
+I20260311 04:19:13.639907 13972 pairing.cc:206] Matching block [1/1, 1/1]
+I20260311 04:19:26.801339 13972 feature_matching.cc:47] in 13.161s
+I20260311 04:19:26.801494 13972 timer.cc:91] Elapsed time: 0.219 [minutes]

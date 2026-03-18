@@ -1,0 +1,10 @@
+{
+  "plane_model": [
+    0.6748553634300872,
+    -0.3041249532506013,
+    -0.6723676459050989,
+    20.192547655160787
+  ],
+  "inliers_count": 42,
+  "pointcloud_path": "C:\\Users\\Amiradou\\Desktop\\webify\\bluprtins-generator\\ai-services\\floorplan-service\\data\\jobs\\1a8428d086f4\\03_colmap\\sparse_points.ply"
+}

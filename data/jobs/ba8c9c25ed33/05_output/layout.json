@@ -1,0 +1,113 @@
+{
+  "rooms": [
+    {
+      "id": "room_1",
+      "polygon": [
+        [
+          0.455,
+          1.0
+        ],
+        [
+          0.0,
+          0.2054
+        ],
+        [
+          0.545,
+          0.0
+        ],
+        [
+          1.0,
+          0.7946
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "wall_1",
+      "from": [
+        0.455,
+        1.0
+      ],
+      "to": [
+        0.0,
+        0.2054
+      ],
+      "thickness": 0.15
+    },
+    {
+      "id": "wall_2",
+      "from": [
+        0.0,
+        0.2054
+      ],
+      "to": [
+        0.545,
+        0.0
+      ],
+      "thickness": 0.15
+    },
+    {
+      "id": "wall_3",
+      "from": [
+        0.545,
+        0.0
+      ],
+      "to": [
+        1.0,
+        0.7946
+      ],
+      "thickness": 0.15
+    },
+    {
+      "id": "wall_4",
+      "from": [
+        1.0,
+        0.7946
+      ],
+      "to": [
+        0.455,
+        1.0
+      ],
+      "thickness": 0.15
+    }
+  ],
+  "openings": [
+    {
+      "type": "door",
+      "wall_id": "wall_1",
+      "position": 0.478,
+      "width": 0.14
+    },
+    {
+      "type": "window",
+      "wall_id": "wall_1",
+      "position": 0.433,
+      "width": 0.18
+    },
+    {
+      "type": "door",
+      "wall_id": "wall_2",
+      "position": 0.464,
+      "width": 0.14
+    },
+    {
+      "type": "window",
+      "wall_id": "wall_2",
+      "position": 0.608,
+      "width": 0.18
+    },
+    {
+      "type": "door",
+      "wall_id": "wall_3",
+      "position": 0.657,
+      "width": 0.14
+    },
+    {
+      "type": "window",
+      "wall_id": "wall_4",
+      "position": 0.767,
+      "width": 0.18
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+CMD: C:\Users\Amiradou\Desktop\devTools\colmap-cuda\COLMAP.bat mapper --database_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\1a8428d086f4\03_colmap\database.db --image_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\1a8428d086f4\02_frames --output_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\1a8428d086f4\03_colmap\sparse
+RETURN_CODE: 0
+
+STDOUT:
+
+
+STDERR:
+I20260311 04:17:47.458647 18236 incremental_pipeline.cc:254] Loading database
+I20260311 04:17:47.482120 18236 database_cache.cc:66] Loading rigs...
+I20260311 04:17:47.482238 18236 database_cache.cc:76]  1 in 0.000s
+I20260311 04:17:47.482264 18236 database_cache.cc:84] Loading cameras...
+I20260311 04:17:47.482296 18236 database_cache.cc:102]  1 in 0.000s
+I20260311 04:17:47.482309 18236 database_cache.cc:110] Loading frames...
+I20260311 04:17:47.482496 18236 database_cache.cc:127]  50 in 0.000s
+I20260311 04:17:47.482513 18236 database_cache.cc:135] Loading matches...
+I20260311 04:17:47.483064 18236 database_cache.cc:140]  136 in 0.001s
+I20260311 04:17:47.483082 18236 database_cache.cc:156] Loading images...
+I20260311 04:17:47.486401 18236 database_cache.cc:241]  50 in 0.003s (connected 50)
+I20260311 04:17:47.486434 18236 database_cache.cc:252] Building correspondence graph...
+I20260311 04:17:47.489081 18236 database_cache.cc:279]  in 0.003s (ignored 0)
+I20260311 04:17:47.489129 18236 timer.cc:91] Elapsed time: 0.000 [minutes]
+I20260311 04:17:47.492304 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:47.568325 18236 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:17:47.568364 18236 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:17:47.568972 18236 incremental_pipeline.cc:235] => Relaxing the initialization constraints.
+I20260311 04:17:47.571060 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:47.656225 18236 incremental_pipeline.cc:324] Registering initial image pair #48 and #2
+I20260311 04:17:47.656879 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:47.690120 18236 incremental_pipeline.cc:428] Registering image #29 (num_reg_frames=2)
+I20260311 04:17:47.690152 18236 incremental_pipeline.cc:431] => Image sees 49 / 238 points
+I20260311 04:17:47.704357 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:47.719365 18236 incremental_pipeline.cc:428] Registering image #50 (num_reg_frames=3)
+I20260311 04:17:47.719398 18236 incremental_pipeline.cc:431] => Image sees 74 / 348 points
+I20260311 04:17:47.735130 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:47.750752 18236 incremental_pipeline.cc:428] Registering image #47 (num_reg_frames=4)
+I20260311 04:17:47.750786 18236 incremental_pipeline.cc:431] => Image sees 79 / 298 points
+I20260311 04:17:47.778869 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:47.803922 18236 incremental_pipeline.cc:428] Registering image #26 (num_reg_frames=5)
+I20260311 04:17:47.803955 18236 incremental_pipeline.cc:431] => Image sees 112 / 304 points
+I20260311 04:17:47.842322 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:47.866482 18236 incremental_pipeline.cc:428] Registering image #49 (num_reg_frames=6)
+I20260311 04:17:47.866518 18236 incremental_pipeline.cc:431] => Image sees 100 / 267 points
+I20260311 04:17:47.896950 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:47.939809 18236 incremental_pipeline.cc:428] Registering image #7 (num_reg_frames=7)
+I20260311 04:17:47.939839 18236 incremental_pipeline.cc:431] => Image sees 86 / 325 points
+I20260311 04:17:47.978623 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.031937 18236 incremental_pipeline.cc:428] Registering image #46 (num_reg_frames=8)
+I20260311 04:17:48.031988 18236 incremental_pipeline.cc:431] => Image sees 57 / 180 points
+I20260311 04:17:48.052008 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.103592 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=9)
+I20260311 04:17:48.103624 18236 incremental_pipeline.cc:431] => Image sees 46 / 420 points
+I20260311 04:17:48.155113 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.254329 18236 incremental_pipeline.cc:428] Registering image #1 (num_reg_frames=10)
+I20260311 04:17:48.254363 18236 incremental_pipeline.cc:431] => Image sees 49 / 265 points
+I20260311 04:17:48.272618 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.395824 18236 incremental_pipeline.cc:428] Registering image #32 (num_reg_frames=11)
+I20260311 04:17:48.395872 18236 incremental_pipeline.cc:431] => Image sees 35 / 114 points
+I20260311 04:17:48.397340 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:48.397767 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.407448 18236 incremental_pipeline.cc:428] Registering image #32 (num_reg_frames=11)
+I20260311 04:17:48.407484 18236 incremental_pipeline.cc:431] => Image sees 35 / 114 points
+I20260311 04:17:48.408254 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:48.408274 18236 incremental_pipeline.cc:584] Keeping successful reconstruction
+I20260311 04:17:48.424593 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:48.451029 18236 incremental_pipeline.cc:324] Registering initial image pair #21 and #43
+I20260311 04:17:48.451494 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:48.478729 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:48.480437 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:48.501929 18236 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:17:48.501963 18236 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:17:48.502423 18236 incremental_pipeline.cc:244] => Relaxing the initialization constraints.
+I20260311 04:17:48.503609 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:48.528878 18236 incremental_pipeline.cc:324] Registering initial image pair #23 and #21
+I20260311 04:17:48.529516 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:48.571320 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:17:48.571362 18236 incremental_pipeline.cc:431] => Image sees 63 / 420 points
+I20260311 04:17:48.667469 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.679898 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:48.679939 18236 incremental_pipeline.cc:431] => Image sees 60 / 452 points
+I20260311 04:17:48.727551 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.744756 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=4)
+I20260311 04:17:48.744790 18236 incremental_pipeline.cc:431] => Image sees 84 / 442 points
+I20260311 04:17:48.768915 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.788456 18236 incremental_pipeline.cc:428] Registering image #27 (num_reg_frames=5)
+I20260311 04:17:48.788486 18236 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:17:48.805630 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.828999 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:48.829028 18236 incremental_pipeline.cc:431] => Image sees 30 / 173 points
+I20260311 04:17:48.829587 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:48.829601 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.834002 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:48.834077 18236 incremental_pipeline.cc:431] => Image sees 30 / 173 points
+I20260311 04:17:48.834631 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:48.834653 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:48.836689 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:48.844588 18236 incremental_pipeline.cc:324] Registering initial image pair #21 and #27
+I20260311 04:17:48.845004 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:48.872090 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=2)
+I20260311 04:17:48.872121 18236 incremental_pipeline.cc:431] => Image sees 33 / 442 points
+I20260311 04:17:48.893094 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.904500 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:48.904532 18236 incremental_pipeline.cc:431] => Image sees 76 / 452 points
+I20260311 04:17:48.920620 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:48.945746 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=4)
+I20260311 04:17:48.945777 18236 incremental_pipeline.cc:431] => Image sees 65 / 420 points
+I20260311 04:17:49.008938 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.086239 18236 incremental_pipeline.cc:428] Registering image #23 (num_reg_frames=5)
+I20260311 04:17:49.086274 18236 incremental_pipeline.cc:431] => Image sees 74 / 275 points
+I20260311 04:17:49.139286 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.233265 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:49.233304 18236 incremental_pipeline.cc:431] => Image sees 68 / 173 points
+I20260311 04:17:49.258227 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.375583 18236 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=7)
+I20260311 04:17:49.375615 18236 incremental_pipeline.cc:431] => Image sees 64 / 164 points
+I20260311 04:17:49.418020 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.473438 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:49.475336 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.478692 18236 incremental_pipeline.cc:324] Registering initial image pair #43 and #45
+I20260311 04:17:49.479050 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.495284 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:49.496709 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.502158 18236 incremental_pipeline.cc:324] Registering initial image pair #43 and #21
+I20260311 04:17:49.502676 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.517886 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:49.519618 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.523761 18236 incremental_pipeline.cc:324] Registering initial image pair #33 and #36
+I20260311 04:17:49.524079 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.536186 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:49.537769 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.541304 18236 incremental_pipeline.cc:324] Registering initial image pair #33 and #34
+I20260311 04:17:49.541517 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.546454 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:49.548791 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.557738 18236 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:17:49.557775 18236 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:17:49.558205 18236 incremental_pipeline.cc:235] => Relaxing the initialization constraints.
+I20260311 04:17:49.559574 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.580336 18236 incremental_pipeline.cc:324] Registering initial image pair #3 and #43
+I20260311 04:17:49.580752 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.597551 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:49.599958 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.615221 18236 incremental_pipeline.cc:324] Registering initial image pair #4 and #43
+I20260311 04:17:49.616171 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.636030 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:49.637986 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.641355 18236 incremental_pipeline.cc:324] Registering initial image pair #4 and #27
+I20260311 04:17:49.641655 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.650624 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:49.652738 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.656533 18236 incremental_pipeline.cc:324] Registering initial image pair #23 and #21
+I20260311 04:17:49.657167 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.691923 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:17:49.691953 18236 incremental_pipeline.cc:431] => Image sees 63 / 420 points
+I20260311 04:17:49.732534 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.741406 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:49.741438 18236 incremental_pipeline.cc:431] => Image sees 60 / 452 points
+I20260311 04:17:49.757248 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.769146 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=4)
+I20260311 04:17:49.769186 18236 incremental_pipeline.cc:431] => Image sees 84 / 442 points
+I20260311 04:17:49.790236 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.810863 18236 incremental_pipeline.cc:428] Registering image #27 (num_reg_frames=5)
+I20260311 04:17:49.810895 18236 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:17:49.827515 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.850183 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:49.850215 18236 incremental_pipeline.cc:431] => Image sees 30 / 173 points
+I20260311 04:17:49.850780 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:49.850795 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.853777 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:49.853797 18236 incremental_pipeline.cc:431] => Image sees 30 / 173 points
+I20260311 04:17:49.854195 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:49.854208 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:49.856065 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:49.862719 18236 incremental_pipeline.cc:324] Registering initial image pair #23 and #43
+I20260311 04:17:49.863091 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:49.885284 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:17:49.885339 18236 incremental_pipeline.cc:431] => Image sees 36 / 420 points
+I20260311 04:17:49.921373 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:49.994363 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:49.994394 18236 incremental_pipeline.cc:431] => Image sees 94 / 452 points
+I20260311 04:17:49.994465 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:49.994474 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=3)
+I20260311 04:17:49.994492 18236 incremental_pipeline.cc:431] => Image sees 94 / 442 points
+I20260311 04:17:49.994547 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:49.994554 18236 incremental_pipeline.cc:428] Registering image #21 (num_reg_frames=3)
+I20260311 04:17:49.994571 18236 incremental_pipeline.cc:431] => Image sees 72 / 251 points
+I20260311 04:17:49.994602 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:49.994619 18236 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=3)
+I20260311 04:17:49.994635 18236 incremental_pipeline.cc:431] => Image sees 44 / 164 points
+I20260311 04:17:49.994665 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:49.994673 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.259766 18236 incremental_pipeline.cc:428] Registering image #21 (num_reg_frames=3)
+I20260311 04:17:50.259798 18236 incremental_pipeline.cc:431] => Image sees 35 / 251 points
+I20260311 04:17:50.259835 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.259843 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=3)
+I20260311 04:17:50.259850 18236 incremental_pipeline.cc:431] => Image sees 34 / 442 points
+I20260311 04:17:50.259896 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.259903 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:50.259909 18236 incremental_pipeline.cc:431] => Image sees 30 / 452 points
+I20260311 04:17:50.259951 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.259959 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.261830 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.266147 18236 incremental_pipeline.cc:324] Registering initial image pair #21 and #27
+I20260311 04:17:50.266991 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.286005 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.287694 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.294053 18236 incremental_pipeline.cc:324] Registering initial image pair #45 and #21
+I20260311 04:17:50.294372 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.310856 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.312579 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.322739 18236 incremental_pipeline.cc:324] Registering initial image pair #33 and #36
+I20260311 04:17:50.323078 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.333769 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.335542 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.339171 18236 incremental_pipeline.cc:324] Registering initial image pair #33 and #34
+I20260311 04:17:50.339389 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.344381 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.345943 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.349771 18236 incremental_pipeline.cc:324] Registering initial image pair #32 and #31
+I20260311 04:17:50.349908 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.350177 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.352115 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.364888 18236 incremental_pipeline.cc:324] Registering initial image pair #34 and #35
+I20260311 04:17:50.365200 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.371936 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.373392 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.384751 18236 incremental_pipeline.cc:324] Registering initial image pair #36 and #12
+I20260311 04:17:50.385101 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.393297 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.394795 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.399171 18236 incremental_pipeline.cc:324] Registering initial image pair #24 and #23
+I20260311 04:17:50.399548 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.409977 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.411609 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.422729 18236 incremental_pipeline.cc:324] Registering initial image pair #12 and #9
+I20260311 04:17:50.422886 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.423335 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.424965 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.431795 18236 incremental_pipeline.cc:324] Registering initial image pair #6 and #5
+I20260311 04:17:50.431992 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.432383 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.434636 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.444086 18236 incremental_pipeline.cc:324] Registering initial image pair #10 and #12
+I20260311 04:17:50.444241 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.444480 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.446121 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.451113 18236 incremental_pipeline.cc:324] Registering initial image pair #11 and #33
+I20260311 04:17:50.451372 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.455821 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.457419 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.463449 18236 incremental_pipeline.cc:324] Registering initial image pair #44 and #43
+I20260311 04:17:50.463630 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.470474 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.472058 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.475564 18236 incremental_pipeline.cc:324] Registering initial image pair #44 and #42
+I20260311 04:17:50.475710 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.476062 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.477459 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.485410 18236 incremental_pipeline.cc:324] Registering initial image pair #39 and #37
+I20260311 04:17:50.485641 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.488024 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.489496 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.492883 18236 incremental_pipeline.cc:324] Registering initial image pair #17 and #18
+I20260311 04:17:50.492959 18236 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:17:50.492989 18236 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:17:50.492998 18236 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:17:50.493018 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.494483 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.497995 18236 incremental_pipeline.cc:324] Registering initial image pair #18 and #20
+I20260311 04:17:50.498120 18236 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:17:50.498183 18236 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:17:50.498208 18236 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:17:50.498253 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.500647 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.504447 18236 incremental_pipeline.cc:324] Registering initial image pair #41 and #37
+I20260311 04:17:50.504589 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.504788 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.506397 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.509711 18236 incremental_pipeline.cc:324] Registering initial image pair #28 and #27
+I20260311 04:17:50.509848 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.513942 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.516065 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.516421 18236 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:17:50.516440 18236 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:17:50.516908 18236 incremental_pipeline.cc:244] => Relaxing the initialization constraints.
+I20260311 04:17:50.518311 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.536258 18236 incremental_pipeline.cc:324] Registering initial image pair #3 and #27
+I20260311 04:17:50.536625 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.553745 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.555409 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.561409 18236 incremental_pipeline.cc:324] Registering initial image pair #3 and #45
+I20260311 04:17:50.561736 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.578898 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.580514 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.594088 18236 incremental_pipeline.cc:324] Registering initial image pair #4 and #43
+I20260311 04:17:50.594475 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.612582 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.614926 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.619357 18236 incremental_pipeline.cc:324] Registering initial image pair #4 and #27
+I20260311 04:17:50.619670 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.625523 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:50.627106 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.630643 18236 incremental_pipeline.cc:324] Registering initial image pair #23 and #21
+I20260311 04:17:50.631954 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.664827 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:17:50.664867 18236 incremental_pipeline.cc:431] => Image sees 63 / 420 points
+I20260311 04:17:50.664946 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.664963 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=2)
+I20260311 04:17:50.664989 18236 incremental_pipeline.cc:431] => Image sees 55 / 442 points
+I20260311 04:17:50.665073 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.665091 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=2)
+I20260311 04:17:50.665115 18236 incremental_pipeline.cc:431] => Image sees 49 / 452 points
+I20260311 04:17:50.665190 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.665210 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.697120 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:17:50.697152 18236 incremental_pipeline.cc:431] => Image sees 63 / 420 points
+I20260311 04:17:50.723448 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.730119 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:50.730141 18236 incremental_pipeline.cc:431] => Image sees 68 / 452 points
+I20260311 04:17:50.746324 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.757351 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=4)
+I20260311 04:17:50.757383 18236 incremental_pipeline.cc:431] => Image sees 85 / 442 points
+I20260311 04:17:50.777503 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.814896 18236 incremental_pipeline.cc:428] Registering image #27 (num_reg_frames=5)
+I20260311 04:17:50.814944 18236 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:17:50.832784 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.845087 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:50.845117 18236 incremental_pipeline.cc:431] => Image sees 30 / 173 points
+I20260311 04:17:50.845607 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.845621 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.852732 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:50.852766 18236 incremental_pipeline.cc:431] => Image sees 30 / 173 points
+I20260311 04:17:50.853195 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:50.853211 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:50.855156 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:50.861786 18236 incremental_pipeline.cc:324] Registering initial image pair #23 and #43
+I20260311 04:17:50.862168 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:50.883542 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=2)
+I20260311 04:17:50.883592 18236 incremental_pipeline.cc:431] => Image sees 36 / 420 points
+I20260311 04:17:50.914383 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:50.925676 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:50.925708 18236 incremental_pipeline.cc:431] => Image sees 62 / 452 points
+I20260311 04:17:50.961787 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.056477 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=4)
+I20260311 04:17:51.056510 18236 incremental_pipeline.cc:431] => Image sees 48 / 442 points
+I20260311 04:17:51.092997 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.233628 18236 incremental_pipeline.cc:428] Registering image #21 (num_reg_frames=5)
+I20260311 04:17:51.233669 18236 incremental_pipeline.cc:431] => Image sees 40 / 251 points
+I20260311 04:17:51.278199 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.343976 18236 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=6)
+I20260311 04:17:51.344007 18236 incremental_pipeline.cc:431] => Image sees 47 / 164 points
+I20260311 04:17:51.344057 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:51.344075 18236 incremental_pipeline.cc:428] Registering image #27 (num_reg_frames=6)
+I20260311 04:17:51.344083 18236 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:17:51.344119 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:51.344127 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.350612 18236 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=6)
+I20260311 04:17:51.350688 18236 incremental_pipeline.cc:431] => Image sees 47 / 164 points
+I20260311 04:17:51.350759 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:51.350780 18236 incremental_pipeline.cc:428] Registering image #27 (num_reg_frames=6)
+I20260311 04:17:51.350794 18236 incremental_pipeline.cc:431] => Image sees 44 / 166 points
+I20260311 04:17:51.350843 18236 incremental_pipeline.cc:442] => Could not register, trying another image.
+I20260311 04:17:51.350861 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:51.352965 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:51.356372 18236 incremental_pipeline.cc:324] Registering initial image pair #21 and #27
+I20260311 04:17:51.356798 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:51.382840 18236 incremental_pipeline.cc:428] Registering image #3 (num_reg_frames=2)
+I20260311 04:17:51.382876 18236 incremental_pipeline.cc:431] => Image sees 33 / 442 points
+I20260311 04:17:51.406359 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.417350 18236 incremental_pipeline.cc:428] Registering image #4 (num_reg_frames=3)
+I20260311 04:17:51.417391 18236 incremental_pipeline.cc:431] => Image sees 76 / 452 points
+I20260311 04:17:51.438625 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.501884 18236 incremental_pipeline.cc:428] Registering image #8 (num_reg_frames=4)
+I20260311 04:17:51.501931 18236 incremental_pipeline.cc:431] => Image sees 65 / 420 points
+I20260311 04:17:51.584333 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.663107 18236 incremental_pipeline.cc:428] Registering image #23 (num_reg_frames=5)
+I20260311 04:17:51.663139 18236 incremental_pipeline.cc:431] => Image sees 74 / 275 points
+I20260311 04:17:51.737233 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.812567 18236 incremental_pipeline.cc:428] Registering image #43 (num_reg_frames=6)
+I20260311 04:17:51.812612 18236 incremental_pipeline.cc:431] => Image sees 67 / 173 points
+I20260311 04:17:51.839139 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:51.938391 18236 incremental_pipeline.cc:428] Registering image #45 (num_reg_frames=7)
+I20260311 04:17:51.938423 18236 incremental_pipeline.cc:431] => Image sees 65 / 164 points
+I20260311 04:17:51.971843 18236 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment
+I20260311 04:17:52.018923 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:52.021560 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.028713 18236 incremental_pipeline.cc:324] Registering initial image pair #45 and #21
+I20260311 04:17:52.029028 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.044192 18236 incremental_pipeline.cc:580] Discarding reconstruction due to insufficient size
+I20260311 04:17:52.045813 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.050904 18236 incremental_pipeline.cc:324] Registering initial image pair #33 and #36
+I20260311 04:17:52.051365 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.061553 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.062867 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.068121 18236 incremental_pipeline.cc:324] Registering initial image pair #33 and #34
+I20260311 04:17:52.068358 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.073434 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.074780 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.081645 18236 incremental_pipeline.cc:324] Registering initial image pair #15 and #14
+I20260311 04:17:52.082335 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.090361 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.092033 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.095050 18236 incremental_pipeline.cc:324] Registering initial image pair #15 and #13
+I20260311 04:17:52.095263 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.104774 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.106203 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.109662 18236 incremental_pipeline.cc:324] Registering initial image pair #34 and #35
+I20260311 04:17:52.109844 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.117618 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.119098 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.128957 18236 incremental_pipeline.cc:324] Registering initial image pair #35 and #14
+I20260311 04:17:52.129157 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.137135 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.138472 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.141640 18236 incremental_pipeline.cc:324] Registering initial image pair #36 and #12
+I20260311 04:17:52.141894 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.146707 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.148724 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.154569 18236 incremental_pipeline.cc:324] Registering initial image pair #24 and #23
+I20260311 04:17:52.154923 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.162603 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.163815 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.168973 18236 incremental_pipeline.cc:324] Registering initial image pair #38 and #39
+I20260311 04:17:52.169178 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.169441 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.170753 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.173948 18236 incremental_pipeline.cc:324] Registering initial image pair #12 and #9
+I20260311 04:17:52.174077 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.174476 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.175672 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.179014 18236 incremental_pipeline.cc:324] Registering initial image pair #13 and #16
+I20260311 04:17:52.179129 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.180100 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.181928 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.187155 18236 incremental_pipeline.cc:324] Registering initial image pair #6 and #5
+I20260311 04:17:52.187302 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.187534 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.188832 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.198141 18236 incremental_pipeline.cc:324] Registering initial image pair #10 and #12
+I20260311 04:17:52.198317 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.198816 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.200663 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.204047 18236 incremental_pipeline.cc:324] Registering initial image pair #11 and #14
+I20260311 04:17:52.204225 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.208219 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.209480 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.212888 18236 incremental_pipeline.cc:324] Registering initial image pair #11 and #33
+I20260311 04:17:52.213053 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.218296 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.219820 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.223180 18236 incremental_pipeline.cc:324] Registering initial image pair #44 and #27
+I20260311 04:17:52.223375 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.229125 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.230374 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.235983 18236 incremental_pipeline.cc:324] Registering initial image pair #44 and #43
+I20260311 04:17:52.236192 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.241145 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.242564 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.245557 18236 incremental_pipeline.cc:324] Registering initial image pair #16 and #17
+I20260311 04:17:52.245631 18236 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:17:52.245658 18236 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:17:52.245667 18236 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:17:52.245688 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.246973 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.251782 18236 incremental_pipeline.cc:324] Registering initial image pair #39 and #37
+I20260311 04:17:52.251969 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.254310 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.255650 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.258935 18236 incremental_pipeline.cc:324] Registering initial image pair #17 and #18
+I20260311 04:17:52.259020 18236 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:17:52.259055 18236 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:17:52.259064 18236 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:17:52.259082 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.260291 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.263319 18236 incremental_pipeline.cc:324] Registering initial image pair #18 and #20
+I20260311 04:17:52.263381 18236 incremental_pipeline.cc:338] Global bundle adjustment
+W20260311 04:17:52.263407 18236 bundle_adjustment.cc:566] Failed to fix Gauge with two cameras. Falling back to fixing Gauge with three points.
+W20260311 04:17:52.263416 18236 bundle_adjustment.cc:472] Failed to fix Gauge due to insufficient number of fixed points: 0
+I20260311 04:17:52.263434 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.264928 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.272827 18236 incremental_pipeline.cc:324] Registering initial image pair #42 and #44
+I20260311 04:17:52.272979 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.274690 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.275928 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.279037 18236 incremental_pipeline.cc:324] Registering initial image pair #28 and #27
+I20260311 04:17:52.279179 18236 incremental_pipeline.cc:338] Global bundle adjustment
+I20260311 04:17:52.285394 18236 incremental_pipeline.cc:557] Discarding reconstruction due to bad initial pair
+I20260311 04:17:52.286797 18236 incremental_pipeline.cc:300] Finding good initial image pair
+I20260311 04:17:52.287012 18236 incremental_pipeline.cc:304] => No good initial image pair found.
+I20260311 04:17:52.287024 18236 incremental_pipeline.cc:547] Discarding reconstruction due to no initial pair
+I20260311 04:17:52.287108 18236 timer.cc:91] Elapsed time: 0.080 [minutes]
