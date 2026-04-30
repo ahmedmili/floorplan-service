@@ -500,3 +500,18 @@ def get_job(job_id: str) -> dict[str, Any] | None:
     JOBS[job_id] = recovered
     return recovered
 
+
+def list_jobs(limit: int = 20) -> list[dict[str, Any]]:
+    if not DATA_DIR.exists():
+        return []
+
+    job_dirs = [p for p in DATA_DIR.iterdir() if p.is_dir()]
+    job_dirs.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+
+    items: list[dict[str, Any]] = []
+    for job_dir in job_dirs[: max(1, limit)]:
+        job = get_job(job_dir.name)
+        if job:
+            items.append(job)
+    return items
+

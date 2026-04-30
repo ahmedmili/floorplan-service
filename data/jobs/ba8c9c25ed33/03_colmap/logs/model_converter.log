@@ -1,7 +1,0 @@
-CMD: C:\Users\Amiradou\Desktop\devTools\colmap-cuda\COLMAP.bat model_converter --input_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\ba8c9c25ed33\03_colmap\sparse\0 --output_path C:\Users\Amiradou\Desktop\webify\bluprtins-generator\ai-services\floorplan-service\data\jobs\ba8c9c25ed33\03_colmap\sparse_points.ply --output_type PLY
-RETURN_CODE: 0
-
-STDOUT:
-
-
-STDERR:

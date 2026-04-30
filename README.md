@@ -39,7 +39,6 @@ Chaque étape est journalisée dans `data/jobs/<job_id>/pipeline_trace.jsonl` et
 ## Installation & lancement
 
 ```powershell
-cd ai-services/floorplan-service
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
