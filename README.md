@@ -2,6 +2,8 @@
 
 Microservice FastAPI dédié à la génération de **plans de sol 2D** à partir d'une vidéo de visite (walkthrough).
 
+Voir [docs/ANALYSIS_REPORT.md](docs/ANALYSIS_REPORT.md) pour l'audit technique complet (état du code, ML/CV, écarts doc, roadmap).
+
 ---
 
 ## Pipeline
@@ -45,7 +47,7 @@ pip install -r requirements.txt
 python -m app.main
 ```
 
-Service disponible sur `http://localhost:8001`.
+Service disponible sur `http://localhost:8101` (voir `APP_PORT` dans `.env`).
 
 ---
 
