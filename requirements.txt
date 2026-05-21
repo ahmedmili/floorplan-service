@@ -5,4 +5,6 @@ pillow
 numpy
 opencv-python
 open3d
+python-multipart
+ezdxf
 

@@ -1,7 +1,11 @@
 import json
+import logging
 import shutil
 import subprocess
+import threading
+import time
 import uuid
+from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -9,14 +13,23 @@ from typing import Any
 from PIL import Image, ImageDraw
 
 from .colmap_runner import run_colmap_pipeline
+from .dxf_export import write_floorplan_dxf
 from .frame_analyzer import analyze_frames_for_openings
 from .open3d_floorplan import extract_floorplan_from_pointcloud
+from .scale_calibration import estimate_scale_from_doors
 from .svg_export import write_floorplan_svg
+from .vision_labeling import label_rooms
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data" / "jobs"
 JOBS: dict[str, dict[str, Any]] = {}
+JOB_QUEUE: deque[str] = deque()
+IDEMPOTENCY_KEYS: dict[str, str] = {}
+_LOCK = threading.Lock()
+_WORKER_THREAD: threading.Thread | None = None
+
+_log = logging.getLogger(__name__)
 
 
 def _now_iso() -> str:
@@ -283,8 +296,139 @@ def _extract_frames_ffmpeg(video_path: Path, frames_dir: Path, fps: int) -> dict
     }
 
 
-def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> str:
-    job_id = uuid.uuid4().hex[:12]
+def _queue_position(job_id: str) -> int | None:
+    with _LOCK:
+        try:
+            return list(JOB_QUEUE).index(job_id) + 1
+        except ValueError:
+            return None
+
+
+def _update_job(job_id: str, **fields: Any) -> None:
+    with _LOCK:
+        job = JOBS.get(job_id)
+        if not job:
+            return
+        job.update(fields)
+        job["updatedAt"] = _now_iso()
+
+
+_DEFAULT_RETRY_ACTION = "Re-capture with slower motion, more overlap, and stable lighting."
+
+_ERROR_RECOMMENDED_ACTIONS: dict[str, str] = {
+    "FAILED_SFM": "Structure-from-motion failed: use slower movement, more overlapping views, and brighter, even lighting.",
+    "FAILED_FRAME_EXTRACTION": "Video could not be decoded: confirm the file is a supported format and ffmpeg is installed.",
+    "FAILED_GEOMETRY_EXTRACTION": "No usable 3D geometry from the scan: re-film with more texture and baseline between frames.",
+    "FAILED_INTERNAL": "Pipeline error: retry once; if it persists, use a shorter clip or lower FPS.",
+}
+
+
+def _mark_failed(job_id: str, code: str, message: str, retryable: bool = False) -> None:
+    _log.error("job_id=%s FAILED code=%s retryable=%s msg=%s", job_id, code, retryable, message)
+    action = _ERROR_RECOMMENDED_ACTIONS.get(code, _DEFAULT_RETRY_ACTION)
+    _update_job(
+        job_id,
+        status="failed",
+        finishedAt=_now_iso(),
+        progress={"stage": "failed", "percent": 100},
+        error={
+            "code": code,
+            "message": message,
+            "retryable": retryable,
+            "recommendedAction": action,
+        },
+    )
+
+
+def _is_cancel_requested(job_id: str) -> bool:
+    with _LOCK:
+        job = JOBS.get(job_id) or {}
+        return job.get("status") == "cancelling"
+
+
+def submit_job(
+    video_url: str,
+    fps: int,
+    estimate_dimensions: bool,
+    idempotency_key: str | None = None,
+    quality_tier: str = "standard",
+) -> dict[str, Any]:
+    with _LOCK:
+        if idempotency_key and idempotency_key in IDEMPOTENCY_KEYS:
+            existing = JOBS.get(IDEMPOTENCY_KEYS[idempotency_key])
+            if existing:
+                return existing
+
+        job_id = uuid.uuid4().hex[:12]
+        job = {
+            "jobId": job_id,
+            "status": "queued",
+            "createdAt": _now_iso(),
+            "updatedAt": _now_iso(),
+            "videoUrl": video_url,
+            "fps": fps,
+            "estimateDimensions": estimate_dimensions,
+            "qualityTier": quality_tier,
+            "idempotencyKey": idempotency_key,
+            "attempt": 1,
+            "maxAttempts": 3,
+            "progress": {"stage": "queued", "percent": 0},
+            "result": None,
+        }
+        JOBS[job_id] = job
+        JOB_QUEUE.append(job_id)
+        if idempotency_key:
+            IDEMPOTENCY_KEYS[idempotency_key] = job_id
+
+    ensure_worker_started()
+    _log.info("job_id=%s queued scan_session trace will be at %s", job_id, DATA_DIR / job_id / "pipeline_trace.jsonl")
+    request_path = DATA_DIR / job_id / "request.json"
+    _save_json(
+        request_path,
+        {
+            "videoUrl": video_url,
+            "fps": fps,
+            "estimateDimensions": estimate_dimensions,
+            "qualityTier": quality_tier,
+            "idempotencyKey": idempotency_key,
+        },
+    )
+    _update_job(job_id, queuePosition=_queue_position(job_id))
+    return JOBS[job_id]
+
+
+def cancel_job(job_id: str) -> dict[str, Any] | None:
+    with _LOCK:
+        job = JOBS.get(job_id)
+        if not job:
+            return None
+        status = job.get("status")
+        if status in {"done", "failed", "cancelled"}:
+            return job
+        if status == "queued":
+            filtered = [x for x in JOB_QUEUE if x != job_id]
+            JOB_QUEUE.clear()
+            JOB_QUEUE.extend(filtered)
+            job["status"] = "cancelled"
+            job["finishedAt"] = _now_iso()
+            job["progress"] = {"stage": "cancelled", "percent": 100}
+            return job
+        if status == "processing":
+            job["status"] = "cancelling"
+            return job
+        return job
+
+
+def _run_job(job_id: str) -> None:
+    job = JOBS.get(job_id)
+    if not job:
+        return
+
+    _log.info("job_id=%s pipeline START worker_thread=%s", job_id, threading.current_thread().name)
+    video_url = str(job.get("videoUrl") or "")
+    fps = int(job.get("fps") or 1)
+    estimate_dimensions = bool(job.get("estimateDimensions"))
+
     job_dir = DATA_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
     input_dir = job_dir / "01_input"
@@ -296,32 +440,21 @@ def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> s
         d.mkdir(parents=True, exist_ok=True)
     trace_path = job_dir / "pipeline_trace.jsonl"
 
-    job = {
-        "jobId": job_id,
-        "status": "processing",
-        "createdAt": _now_iso(),
-        "videoUrl": video_url,
-        "fps": fps,
-        "estimateDimensions": estimate_dimensions,
-    }
-    JOBS[job_id] = job
-
-    _save_json(
-        job_dir / "request.json",
-        {
-            "videoUrl": video_url,
-            "fps": fps,
-            "estimateDimensions": estimate_dimensions,
-        },
-    )
+    _update_job(job_id, status="processing", startedAt=_now_iso(), progress={"stage": "persist_input", "percent": 5})
     _append_trace(trace_path, "job_init", "ok", {"job_dir": str(job_dir)})
+    _log.info("job_id=%s stage=persist_input algorithm=file_copy_or_reference", job_id)
 
     input_info = _persist_input_video(video_url, input_dir)
     _save_json(input_dir / "input_info.json", input_info)
     _append_trace(trace_path, "input_persist", "ok", input_info)
+    _log.info("job_id=%s input_persist source_type=%s", job_id, input_info.get("source_type"))
+    if _is_cancel_requested(job_id):
+        _update_job(job_id, status="cancelled", finishedAt=_now_iso(), progress={"stage": "cancelled", "percent": 100})
+        return
 
-    # Frame extraction using ffmpeg (local copied video only)
     copied_video = input_dir / "video_input.mp4"
+    _update_job(job_id, progress={"stage": "ffmpeg_extract", "percent": 15})
+    _log.info("job_id=%s stage=ffmpeg_extract algorithm=ffmpeg fps=%s", job_id, fps)
     if copied_video.exists():
         frame_step = _extract_frames_ffmpeg(copied_video, frames_dir, fps=fps)
         frame_step["target_dir"] = str(frames_dir)
@@ -333,8 +466,21 @@ def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> s
         }
     _save_json(frames_dir / "step_status.json", frame_step)
     _append_trace(trace_path, "frame_extraction", frame_step["status"], frame_step)
+    _log.info(
+        "job_id=%s frame_extraction status=%s frames_count=%s",
+        job_id,
+        frame_step.get("status"),
+        frame_step.get("frames_count"),
+    )
+    if frame_step.get("status") == "error":
+        _mark_failed(job_id, "FAILED_FRAME_EXTRACTION", str(frame_step.get("message") or "Frame extraction failed."), retryable=False)
+        return
+    if _is_cancel_requested(job_id):
+        _update_job(job_id, status="cancelled", finishedAt=_now_iso(), progress={"stage": "cancelled", "percent": 100})
+        return
 
-    # COLMAP SfM/MVS step
+    _update_job(job_id, progress={"stage": "colmap_dense", "percent": 40})
+    _log.info("job_id=%s stage=colmap_dense algorithm=COLMAP_SfM_MVS", job_id)
     if frame_step.get("status") == "ok" and frame_step.get("frames_count", 0) >= 2:
         colmap_step = run_colmap_pipeline(frames_dir=frames_dir, colmap_dir=colmap_dir)
         colmap_step["target_dir"] = str(colmap_dir)
@@ -345,14 +491,22 @@ def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> s
             "target_dir": str(colmap_dir),
         }
     _save_json(colmap_dir / "step_status.json", colmap_step)
-    _append_trace(
-        trace_path,
-        "colmap_reconstruction",
-        colmap_step.get("status", "unknown"),
-        colmap_step,
-    )
+    _append_trace(trace_path, "colmap_reconstruction", colmap_step.get("status", "unknown"), colmap_step)
+    _log.info("job_id=%s colmap_reconstruction status=%s", job_id, colmap_step.get("status"))
+    if colmap_step.get("status") == "error":
+        _mark_failed(
+            job_id,
+            "FAILED_SFM",
+            str(colmap_step.get("message") or "COLMAP reconstruction failed."),
+            retryable=True,
+        )
+        return
+    if _is_cancel_requested(job_id):
+        _update_job(job_id, status="cancelled", finishedAt=_now_iso(), progress={"stage": "cancelled", "percent": 100})
+        return
 
-    # Open3D extraction step (prefer dense fused.ply, fallback to sparse_points.ply)
+    _update_job(job_id, progress={"stage": "open3d_floorplan", "percent": 65})
+    _log.info("job_id=%s stage=open3d_floorplan algorithm=Open3D_plane_RANSAC pointcloud_selection", job_id)
     pointcloud_candidate = None
     for key in ("fused_ply", "sparse_ply"):
         candidate = colmap_step.get(key)
@@ -361,10 +515,7 @@ def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> s
             break
 
     if pointcloud_candidate:
-        open3d_step = extract_floorplan_from_pointcloud(
-            pointcloud_path=pointcloud_candidate,
-            output_dir=open3d_dir,
-        )
+        open3d_step = extract_floorplan_from_pointcloud(pointcloud_path=pointcloud_candidate, output_dir=open3d_dir)
         open3d_step["target_dir"] = str(open3d_dir)
     else:
         open3d_step = {
@@ -374,71 +525,155 @@ def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> s
             "input_pointcloud": colmap_step.get("fused_ply") or colmap_step.get("sparse_ply"),
         }
     _save_json(open3d_dir / "step_status.json", open3d_step)
-    _append_trace(
-        trace_path,
-        "open3d_extraction",
-        open3d_step.get("status", "unknown"),
-        open3d_step,
-    )
+    _append_trace(trace_path, "open3d_extraction", open3d_step.get("status", "unknown"), open3d_step)
+    _log.info("job_id=%s open3d_extraction status=%s", job_id, open3d_step.get("status"))
 
-    # Frame analysis : détection portes / fenêtres
     detected_openings: list[dict[str, Any]] = []
     if frame_step.get("status") == "ok" and frame_step.get("frames_count", 0) >= 4:
-        detected_openings = analyze_frames_for_openings(
-            frames_dir, num_walls=4
-        )
-    _save_json(
-        frames_dir / "openings_detected.json",
-        {"openings": detected_openings, "count": len(detected_openings)},
-    )
-    _append_trace(
-        trace_path,
-        "frame_analysis",
-        "ok",
-        {"openings_detected": len(detected_openings), "openings": detected_openings},
-    )
+        _log.info("job_id=%s stage=frame_analysis algorithm=OpenCV_contours_openings num_walls=4", job_id)
+        detected_openings = analyze_frames_for_openings(frames_dir, num_walls=4)
+    _save_json(frames_dir / "openings_detected.json", {"openings": detected_openings, "count": len(detected_openings)})
+    _append_trace(trace_path, "frame_analysis", "ok", {"openings_detected": len(detected_openings), "openings": detected_openings})
+    _log.info("job_id=%s frame_analysis openings_detected=%s", job_id, len(detected_openings))
 
-    # Prefer Open3D layout whenever available (ok/partial), fallback otherwise
     layout = open3d_step.get("layout") or _default_layout()
-    # Inject detected openings into layout
     layout["openings"] = detected_openings
 
+    _update_job(job_id, progress={"stage": "scale_calibration", "percent": 78})
+    _log.info("job_id=%s stage=scale_calibration algorithm=door_span_heuristic", job_id)
+    calibration = estimate_scale_from_doors(
+        detected_openings,
+        default_span_scale=(layout.get("dimensions") or {}).get("scale_m_per_unit"),
+    )
+    layout_dimensions = layout.setdefault("dimensions", {})
+    if calibration.get("status") == "calibrated":
+        calibrated_scale = float(calibration["scale_m_per_unit"])
+        layout_dimensions["scale_m_per_unit"] = round(calibrated_scale, 4)
+        wall_lengths_m: dict[str, float] = {}
+        for wall in layout.get("walls") or []:
+            wf = wall.get("from") or [0.0, 0.0]
+            wt = wall.get("to") or [0.0, 0.0]
+            dx = float(wt[0]) - float(wf[0])
+            dy = float(wt[1]) - float(wf[1])
+            wall_lengths_m[wall["id"]] = round((dx * dx + dy * dy) ** 0.5 * calibrated_scale, 2)
+        layout_dimensions["wall_lengths_m"] = wall_lengths_m
+    layout["calibration"] = calibration
+    _save_json(open3d_dir / "calibration.json", calibration)
+    _append_trace(trace_path, "scale_calibration", calibration.get("status", "unknown"), calibration)
+
+    _update_job(job_id, progress={"stage": "vision_labeling", "percent": 85})
+    _log.info("job_id=%s stage=vision_labeling algorithm=room_label_heuristic samples=%s", job_id, 5)
+    sampled_frames = [str(p) for p in sorted(frames_dir.glob("frame_*.jpg"))[::10][:5]]
+    labeled_layout, label_info = label_rooms(layout, sampled_frames=sampled_frames)
+    layout = labeled_layout
+    _save_json(output_dir / "labeling_status.json", label_info)
+    _append_trace(trace_path, "vision_labeling", label_info.get("status", "unknown"), label_info)
+
+    _update_job(job_id, progress={"stage": "export_floorplan", "percent": 95})
+    _log.info("job_id=%s stage=export_floorplan algorithm=SVG_PNG_DXF_export", job_id)
     layout_path = output_dir / "layout.json"
     svg_path = output_dir / "floorplan.svg"
     png_path = output_dir / "floorplan.png"
-
+    dxf_path = output_dir / "floorplan.dxf"
     layout_path.write_text(json.dumps(layout, indent=2), encoding="utf-8")
     write_floorplan_svg(svg_path, layout)
     _write_preview_png(png_path, layout)
-    _append_trace(
-        trace_path,
-        "output_export",
-        "ok",
-        {
+    dxf_status = {"status": "skipped", "reason": "not_attempted"}
+    try:
+        write_floorplan_dxf(dxf_path, layout)
+        dxf_status = {"status": "ok", "path": str(dxf_path)}
+    except Exception as e:
+        dxf_status = {"status": "error", "error": str(e), "path": str(dxf_path)}
+    _save_json(output_dir / "dxf_status.json", dxf_status)
+    _append_trace(trace_path, "dxf_export", dxf_status.get("status", "unknown"), dxf_status)
+
+    final_status = "done"
+    warnings: list[str] = []
+    if colmap_step.get("status") in {"partial"}:
+        final_status = "partial"
+        warnings.append("dense_reconstruction_unavailable_sparse_fallback_used")
+    if open3d_step.get("status") in {"partial"}:
+        final_status = "partial"
+        warnings.append("open3d_partial_extraction")
+    if open3d_step.get("status") == "skipped":
+        _mark_failed(
+            job_id,
+            "FAILED_GEOMETRY_EXTRACTION",
+            "No usable point cloud available for geometry extraction.",
+            retryable=False,
+        )
+        return
+
+    degradation_reason = "; ".join(warnings) if warnings else None
+    _update_job(
+        job_id,
+        status=final_status,
+        finishedAt=_now_iso(),
+        progress={"stage": "completed", "percent": 100},
+        result={
+            "artifactBundleId": job_id,
+            "layoutVersion": "2.0.0",
+            "qualityTierProduced": job.get("qualityTier", "standard"),
+            "warnings": warnings,
+            "degradationReason": degradation_reason,
+            "plan_png": str(png_path),
+            "plan_svg": str(svg_path),
+            "plan_dxf": str(dxf_path) if dxf_status.get("status") == "ok" else None,
             "layout_path": str(layout_path),
-            "svg_path": str(svg_path),
-            "png_path": str(png_path),
+            "layout": layout,
+            "artifacts": {
+                "request": str(job_dir / "request.json"),
+                "trace": str(trace_path),
+                "input_dir": str(input_dir),
+                "frames_dir": str(frames_dir),
+                "colmap_dir": str(colmap_dir),
+                "open3d_dir": str(open3d_dir),
+                "output_dir": str(output_dir),
+                "calibration": str(open3d_dir / "calibration.json"),
+                "labeling_status": str(output_dir / "labeling_status.json"),
+                "dxf_status": str(output_dir / "dxf_status.json"),
+            },
         },
     )
+    _append_trace(trace_path, "job_done", final_status, {"job_id": job_id, "status": final_status})
+    _log.info("job_id=%s pipeline DONE status=%s warnings=%s", job_id, final_status, warnings)
 
-    job["status"] = "done"
-    job["finishedAt"] = _now_iso()
-    job["result"] = {
-        "plan_png": str(png_path),
-        "plan_svg": str(svg_path),
-        "layout_path": str(layout_path),
-        "layout": layout,
-        "artifacts": {
-            "request": str(job_dir / "request.json"),
-            "trace": str(trace_path),
-            "input_dir": str(input_dir),
-            "frames_dir": str(frames_dir),
-            "colmap_dir": str(colmap_dir),
-            "open3d_dir": str(open3d_dir),
-            "output_dir": str(output_dir),
-        },
-    }
-    _append_trace(trace_path, "job_done", "ok", {"job_id": job_id})
+
+def _worker_loop() -> None:
+    while True:
+        job_id = None
+        with _LOCK:
+            if JOB_QUEUE:
+                job_id = JOB_QUEUE.popleft()
+                for index, pending_id in enumerate(JOB_QUEUE, start=1):
+                    if pending_id in JOBS:
+                        JOBS[pending_id]["queuePosition"] = index
+        if not job_id:
+            time.sleep(0.25)
+            continue
+        try:
+            _run_job(job_id)
+        except Exception as exc:
+            _log.exception("job_id=%s worker_loop unexpected error", job_id)
+            _mark_failed(job_id, "FAILED_INTERNAL", str(exc), retryable=False)
+
+
+def ensure_worker_started() -> None:
+    global _WORKER_THREAD
+    if _WORKER_THREAD and _WORKER_THREAD.is_alive():
+        return
+    _WORKER_THREAD = threading.Thread(target=_worker_loop, name="floorplan-worker", daemon=True)
+    _WORKER_THREAD.start()
+
+
+def create_and_run_job(video_url: str, fps: int, estimate_dimensions: bool) -> str:
+    job = submit_job(video_url=video_url, fps=fps, estimate_dimensions=estimate_dimensions)
+    job_id = str(job["jobId"])
+    with _LOCK:
+        filtered = [x for x in JOB_QUEUE if x != job_id]
+        JOB_QUEUE.clear()
+        JOB_QUEUE.extend(filtered)
+    _run_job(job_id)
     return job_id
 
 
@@ -478,12 +713,23 @@ def get_job(job_id: str) -> dict[str, Any] | None:
         "jobId": job_id,
         "status": "done",
         "createdAt": None,
+        "updatedAt": datetime.fromtimestamp(layout_path.stat().st_mtime, tz=timezone.utc).isoformat()
+        if layout_path.exists()
+        else _now_iso(),
+        "attempt": 1,
+        "maxAttempts": 3,
+        "progress": {"stage": "completed", "percent": 100},
         "videoUrl": request_payload.get("videoUrl"),
         "fps": request_payload.get("fps"),
         "estimateDimensions": request_payload.get("estimateDimensions"),
         "result": {
+            "artifactBundleId": job_id,
+            "layoutVersion": "2.0.0",
+            "qualityTierProduced": request_payload.get("qualityTier") or "standard",
+            "warnings": [],
             "plan_png": str(png_path),
             "plan_svg": str(svg_path),
+            "plan_dxf": str(output_dir / "floorplan.dxf") if (output_dir / "floorplan.dxf").exists() else None,
             "layout_path": str(layout_path),
             "layout": layout or _default_layout(),
             "artifacts": {
@@ -494,6 +740,9 @@ def get_job(job_id: str) -> dict[str, Any] | None:
                 "colmap_dir": str(job_dir / "03_colmap"),
                 "open3d_dir": str(job_dir / "04_open3d"),
                 "output_dir": str(output_dir),
+                "calibration": str(job_dir / "04_open3d" / "calibration.json"),
+                "labeling_status": str(output_dir / "labeling_status.json"),
+                "dxf_status": str(output_dir / "dxf_status.json"),
             },
         },
     }
@@ -514,4 +763,33 @@ def list_jobs(limit: int = 20) -> list[dict[str, Any]]:
         if job:
             items.append(job)
     return items
+
+
+def get_pipeline_trace_tail(job_id: str, tail: int = 50) -> dict[str, Any]:
+    """Last N JSONL records from pipeline_trace.jsonl (operator / debug UI)."""
+    n = max(1, min(int(tail), 500))
+    trace_path = DATA_DIR / job_id / "pipeline_trace.jsonl"
+    if not trace_path.exists():
+        return {
+            "jobId": job_id,
+            "tail": n,
+            "totalLines": 0,
+            "entries": [],
+            "tracePath": str(trace_path),
+        }
+    lines = trace_path.read_text(encoding="utf-8").splitlines()
+    chunk = lines[-n:]
+    entries: list[Any] = []
+    for line in chunk:
+        try:
+            entries.append(json.loads(line))
+        except json.JSONDecodeError:
+            entries.append({"raw": line[:800], "parse_error": True})
+    return {
+        "jobId": job_id,
+        "tail": n,
+        "totalLines": len(lines),
+        "entries": entries,
+        "tracePath": str(trace_path),
+    }
 

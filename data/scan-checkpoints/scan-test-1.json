@@ -1,0 +1,10 @@
+{
+  "scanSessionId": "scan-test-1",
+  "phase": "first_pass",
+  "requiredViews": 3.0,
+  "voxelSize": 0.15,
+  "voxelCount": 9,
+  "uncertainClusters": 1,
+  "lastUpdateMs": 0.35,
+  "errors": 0
+}

@@ -1,8 +1,11 @@
+import logging
 import shutil
 import subprocess
 import os
 from pathlib import Path
 from typing import Any
+
+_log = logging.getLogger(__name__)
 
 
 def _run_and_log(cmd: list[str], cwd: Path, log_file: Path) -> dict[str, Any]:
@@ -62,6 +65,12 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
     """
     Run COLMAP SfM + MVS and persist logs/artifacts.
     """
+    _log.info(
+        "COLMAP pipeline start frames_dir=%s colmap_dir=%s gpu=%s",
+        frames_dir,
+        colmap_dir,
+        _env_bool("COLMAP_USE_GPU", default=False),
+    )
     colmap_bin = _resolve_colmap_bin()
     if not colmap_bin:
         return {
@@ -78,6 +87,7 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
 
     frames = sorted(frames_dir.glob("frame_*.jpg"))
     if len(frames) < 2:
+        _log.warning("COLMAP skipped: only %s frames (need >=2)", len(frames))
         return {
             "status": "error",
             "message": "Not enough frames for COLMAP (need at least 2).",
@@ -137,8 +147,11 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
     ]
 
     for step_name, cmd in steps:
+        _log.info("COLMAP algorithm=%s (SfM sparse)", step_name)
         res = _run_and_log(cmd, cwd=colmap_dir, log_file=logs_dir / f"{step_name}.log")
+        _log.info("COLMAP algorithm=%s returncode=%s log=%s", step_name, res["returncode"], logs_dir / f"{step_name}.log")
         if res["returncode"] != 0:
+            _log.error("COLMAP step failed algorithm=%s returncode=%s", step_name, res["returncode"])
             return {
                 "status": "error",
                 "message": f"COLMAP step failed: {step_name}",
@@ -147,6 +160,7 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
             }
 
     model_dirs = sorted([d for d in sparse_dir.iterdir() if d.is_dir()])
+    _log.info("COLMAP mapper produced %s sparse model dir(s)", len(model_dirs))
     if not model_dirs:
         return {
             "status": "error",
@@ -168,9 +182,11 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
         "--output_type",
         "PLY",
     ]
+    _log.info("COLMAP algorithm=model_converter (sparse -> PLY)")
     convert_res = _run_and_log(
         convert_cmd, cwd=colmap_dir, log_file=logs_dir / "model_converter.log"
     )
+    _log.info("COLMAP model_converter returncode=%s", convert_res["returncode"])
     sparse_ply_path = str(sparse_ply) if sparse_ply.exists() else None
 
     dense_steps = [
@@ -213,7 +229,9 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
 
     dense_error = None
     for step_name, cmd in dense_steps:
+        _log.info("COLMAP algorithm=%s (dense MVS)", step_name)
         res = _run_and_log(cmd, cwd=colmap_dir, log_file=logs_dir / f"{step_name}.log")
+        _log.info("COLMAP algorithm=%s returncode=%s", step_name, res["returncode"])
         if res["returncode"] != 0:
             dense_error = {
                 "message": f"COLMAP step failed: {step_name}",
@@ -224,6 +242,7 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
 
     fused = dense_dir / "fused.ply"
     if dense_error:
+        _log.warning("COLMAP dense incomplete; sparse fallback status=partial step=%s", dense_error.get("step"))
         return {
             "status": "partial",
             "message": dense_error["message"],
@@ -240,6 +259,7 @@ def run_colmap_pipeline(frames_dir: Path, colmap_dir: Path) -> dict[str, Any]:
             "colmap_bin": colmap_bin,
             "model_converter_ok": convert_res["returncode"] == 0,
         }
+    _log.info("COLMAP SfM/MVS completed OK fused_ply=%s", fused.exists())
     return {
         "status": "ok",
         "message": "COLMAP SfM/MVS finished.",
